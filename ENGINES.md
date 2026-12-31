@@ -108,6 +108,13 @@ and the server confirms them.
   third-party tools that let an AI control the editor. Unity can change this at any time. The terms name no exception for
   the free tier, only that Unity's paid build server is not part of it.
 - **Weak:** reports from people using Claude say more has to be done by hand in the editor.
+- **Installing it:** Claude installs Unity's command-line tool with `winget install --id Unity.CLI -e --source winget`, then the
+  editor with `unity install 6000.7.1f1 --yes --non-interactive` (about 4 GB to download). In between he signs in on the page
+  that `unity auth login` opens, and says yes to Unity's terms and the free Personal licence.
+- **The project:** `unity projects create NAME --bare --no-cloud`, or it is linked to a new Unity Cloud project on his account.
+- **How Claude works in it:** once per project `unity pipeline install`. Then `unity command` drives the open editor: change,
+  compile, read errors, run tests, take a picture. `unity skill show` prints Unity's own guide for this. Unity's plugin for Claude Code
+  (`unity setup claude`) adds more guides, also for online games. It is a beta and not needed to start.
 - **Needs from him:** some editor work and an account at Unity.
 
 ### Unreal 5.9

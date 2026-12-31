@@ -28,7 +28,7 @@ description: Save the work safely - run the check, look for secrets, commit, mer
    - **Yes, but not played yet or not working:** upload only the working branch with `git push -u origin BRANCH`.
 
    Say before the upload what goes where. The app asks him, and his yes there is the permission. If he says no, note that in the handover and do not try again until he asks.
-7. End with one line: what is saved, where, and what comes next. If the task is finished and he is not still tuning it, add once: "The handover note is saved. Open a new session or type `/clear`, then say 'what is next?'. That saves your limit." Do not say it in the middle of a task, and carry on without comment if he stays in this chat.
+7. End with one line: what is saved, where, and what comes next. If the task is finished and he is not still tuning it, add once: "The handover note is saved. Open a new chat, then say 'what is next?'. That saves your limit." Do not say it in the middle of a task, and carry on without comment if he stays in this chat.
 
 ## Into the main version
 

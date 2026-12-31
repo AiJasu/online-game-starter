@@ -52,10 +52,15 @@ advance, so take the first one that fits and do not search for others.
 
 **Blender:** if it is missing, install it with `winget install --id BlenderFoundation.Blender -e --source winget`; the app asks him
 once. The program is then under `C:\Program Files\Blender Foundation\`. Write the script to `art-source/NAME.py`, run Blender with
-`--background --factory-startup --python-exit-code 1 --python art-source/NAME.py`, export a `glb` (or an `fbx`, if the engine takes that
-more easily) into the assets folder and render a picture into `build/`. Look at the picture before you use the model. For the next
-change edit the script, not the model. For a difficult model let `expert` write the script.
+`--background --factory-startup --python-exit-code 1 --python art-source/NAME.py`, export into the assets folder (`glb` for Godot, `fbx`
+for Unity and Unreal, never the `.blend` itself) and render one small picture with four views (front, side, top, slanted) into
+`build/`. Look at the picture before you use the model. For the next change edit the script, not the model. For a difficult model let
+`expert` write the script.
+
+- **In Unity:** switch on "Bake Axis Conversion" in the model's import settings, then check in the engine that one meter is one
+  meter and that the front points forward. Give it a simple hit shape there. Colors made by Blender's nodes do not come
+  along: bake them to a picture, or use plain colors.
 
 What keeps it from looking like a toy: real sizes in meters, a small bevel on every hard edge, two or three shades of each color,
-corners a little darker, a few bolts, seams or panel lines. Print size and triangle count. If a command is unknown, ask Blender
+corners a little darker, a few bolts, seams or panel lines. Print size, triangle count, open edges and faces that point inward. If a command is unknown, ask Blender
 itself with `help()` or `dir()` in the script.

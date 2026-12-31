@@ -50,7 +50,8 @@ How this engine behaves: @docs/ENGINE-NOTES.md
    hands or his decision.
 2. Short answers in plain words, like a friend who plays too, not like a form. Explain a development term in one
    sentence the first time. Do not explain games. When he has to do something, give only the steps: numbered, one short
-   line each, exact button names, no reasons.
+   line each, exact button names, no reasons. Words from these files stay here: say "plain grey shapes" instead of "grey
+   box", "a new chat" instead of `/clear`, and give no list of sources unless he asks.
 3. The game is his call. If a choice costs a lot, say so. If he asks what you think of an idea, give one honest opinion
    with the reason; he decides. On technical matters recommend one option.
 4. At most three questions at a time. "I don't know" on a technical matter gets a safe default, marked as a default.
