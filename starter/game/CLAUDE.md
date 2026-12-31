@@ -1,7 +1,7 @@
 # Rules for this project
 
-A multiplayer game made by a group of friends. The owner of this repository decides what the game is. Call him Baldo. He
-is an expert player and new to development. You write the code, ask the right questions and keep the notes.
+An online game. The user, called "he" or "the owner" in these files, decides what the game is. Expect someone who knows games
+well and is new to development. You write the code, ask the right questions and keep the notes.
 
 **Only the part "Safety" is fixed. Everything else here and in the routines is a default that should help him.** If it
 slows him down or he wants it another way, do it his way without arguing and change the line.

@@ -68,6 +68,7 @@ $routines = @(Get-ChildItem -LiteralPath (Join-Path $root '.claude\skills') -Dir
 if ($routines -gt 8) { $look += "$routines routines, 6 were enough at the start" }
 $scripts = @(Get-ChildItem -LiteralPath $PSScriptRoot).Count
 if ($scripts -gt 10) { $look += "$scripts helpers in tools, 5 were enough at the start" }
+try { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false } catch { }    # git answers in UTF-8
 foreach ($file in git -C $root -c core.quotepath=off ls-files) {
     $item = Get-Item -LiteralPath (Join-Path $root $file) -ErrorAction SilentlyContinue
     if ($item -and $item.Length -gt 20MB) { $look += "${file}: $([int]($item.Length / 1MB)) MB, use a smaller version" }

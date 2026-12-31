@@ -43,3 +43,5 @@ Start a new session for each big task.
 **Do you stream?** Claude stays out of your private folders and tells you when to hide the screen.
 
 **Your friends** only need [this page](FRIENDS.md). You do not have to read the other files, they are for Claude.
+
+Free to use, change and share ([MIT licence](https://github.com/AiJasu/online-game-starter/blob/main/LICENSE)). The game you make is yours.

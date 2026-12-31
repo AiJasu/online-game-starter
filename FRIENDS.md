@@ -8,8 +8,8 @@
 4. Install the game there. It updates by itself when the app starts.
 
 **The game says "please update"?** Restart the itch app.
-**Windows warns?** "More info" -> "Run anyway", only for the game from the itch app or a zip from Baldo.
-**Windows blocks it completely?** Tell Baldo. Leave your antivirus on.
+**Windows warns?** "More info" -> "Run anyway", only for the game from the itch app or a zip from your friend who makes it.
+**Windows blocks it completely?** Tell your friend. Leave your antivirus on.
 
 ## Ideas and bugs
 
@@ -18,5 +18,5 @@ For a bug: what you did, what happened, what should happen, which version.
 
 ## Pictures, models and sounds
 
-1. Send the file to Baldo (png, jpg, glb, fbx, wav, ogg or mp3).
+1. Send the file to your friend who makes the game (png, jpg, glb, fbx, wav, ogg or mp3).
 2. Your own work, or say where it is from. Nothing from other games.

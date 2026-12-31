@@ -726,7 +726,8 @@ def draw(svg):
     with tempfile.TemporaryDirectory(prefix='sign-', ignore_cleanup_errors=True) as t:
         page, shot = Path(t) / 'page.html', Path(t) / 'shot.png'
         page.write_text(f'<body style="margin:0"><img src="{Path(svg).resolve().as_uri()}" style="display:block;width:{w}px;height:{h}px">', 'utf-8')
-        subprocess.run([exe, '--headless=new', f'--user-data-dir={t}/user', '--no-first-run', '--hide-scrollbars', '--force-device-scale-factor=1',
+        # do-not-de-elevate: started as administrator, Chrome would hand over to a second Chrome and return before the picture is there
+        subprocess.run([exe, '--headless=new', '--do-not-de-elevate', f'--user-data-dir={t}/user', '--no-first-run', '--hide-scrollbars', '--force-device-scale-factor=1',
                         '--default-background-color=00000000', f'--window-size={max(w, 600)},{h + 200}', f'--screenshot={shot}', page.as_uri()],
                        check=True, capture_output=True, timeout=60)
         a = read(shot)[0][:h, :w]

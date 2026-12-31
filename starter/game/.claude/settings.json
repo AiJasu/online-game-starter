@@ -35,6 +35,9 @@
       "Bash(gh repo create *--public*)",
       "Bash(gh repo edit *--visibility*)",
       "Bash(gh auth token *)",
+      "Bash(gh auth status *--show-token*)",
+      "Bash(gh auth status -t*)",
+      "Bash(gh auth status * -t*)",
       "PowerShell(git push *--force*)",
       "PowerShell(git push -f *)",
       "PowerShell(git push * -f)",
@@ -45,7 +48,10 @@
       "PowerShell(gh repo delete *)",
       "PowerShell(gh repo create *--public*)",
       "PowerShell(gh repo edit *--visibility*)",
-      "PowerShell(gh auth token *)"
+      "PowerShell(gh auth token *)",
+      "PowerShell(gh auth status *--show-token*)",
+      "PowerShell(gh auth status -t*)",
+      "PowerShell(gh auth status * -t*)"
     ],
     "ask": [
       "Read(~/Desktop/**)",

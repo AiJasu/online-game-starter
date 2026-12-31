@@ -40,7 +40,8 @@ function Save-File($Entry, [string]$Path) {
     if ($Path -notmatch '\.(jpg|png|gltf|bin)$') { throw "unexpected kind of file: $Path" }
     New-Item -ItemType Directory -Force -Path (Split-Path $Path) | Out-Null
     (New-Client).DownloadFile($Entry.url, $Path)
-    if ((Get-FileHash -LiteralPath $Path -Algorithm MD5).Hash -ne $Entry.md5) { throw "damaged download: $Path" }
+    $hash = [Security.Cryptography.MD5]::Create().ComputeHash([IO.File]::ReadAllBytes($Path))
+    if ([BitConverter]::ToString($hash).Replace('-', '') -ne $Entry.md5) { throw "damaged download: $Path" }
 }
 
 try {

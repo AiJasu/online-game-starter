@@ -5,6 +5,9 @@
 
 param([string]$Repo = '.')
 
+# Git answers in UTF-8. Without this, file names with letters such as a-umlaut are read wrongly and not checked.
+try { [Console]::OutputEncoding = New-Object Text.UTF8Encoding $false } catch { }
+
 $names = @(git -C $Repo -c core.quotepath=off diff --cached --name-only --no-renames --diff-filter=ACM)
 if ($LASTEXITCODE -ne 0) { Write-Output 'CHECK DID NOT RUN: git reported an error.'; exit 2 }
 if ($names.Count -eq 0) { Write-Output 'CHECK DID NOT RUN: no new or changed file is staged.'; exit 2 }

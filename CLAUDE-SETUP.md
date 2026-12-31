@@ -5,7 +5,7 @@ This page is for Claude. His own steps are in `README.md` (in his game: `docs/ST
 friends.
 
 **How to work with him**
-- Call him Baldo. He is new to development. Do everything yourself that you can, one step at a time, in order.
+- "He" on these pages is the user. Expect someone new to development. Do everything yourself that you can, one step at a time, in order.
 - He is talking to you, so the Claude app, his account and his plan already work, and a PC gamer knows his way around a PC.
   Never tell him to open a program, sign in or update something, unless it is really missing or this page says so.
 - When he has to do something, give him only that: numbered, one short line each, exact button names, no reasons. The
@@ -206,7 +206,7 @@ they already have stays with them.
 
 **What the friends should know, if they ask:** a key works for one person. The itch app looks for updates when it starts
 and every half hour. Windows warns because the game is new and unsigned; "Run anyway" is fine only for the copy from the
-itch app or a zip that Baldo himself sent. If playing together needs one more step, such as a private network app or an address, he sends it privately.
+itch app or a zip that he sent himself. If playing together needs one more step, such as a private network app or an address, he sends it privately.
 
 ## If something goes wrong
 
@@ -215,6 +215,7 @@ itch app or a zip that Baldo himself sent. If playing together needs one more st
 | The Code tab asks him to upgrade | The Pro plan is not active yet. Check Settings, Billing |
 | It asks him to sign in again, or shows 403 | Sign in again and restart the app |
 | Claude may not write to `C:\dev` | He makes the folder himself, opens it in the Code tab and pastes the same text there |
+| Claude says that Auto mode refused a step | Claude names the step and goes on with what does not depend on it. He reads the step and, if he wants it, clicks Allow when asked, or runs the command himself in the app's terminal (Ctrl and the key left of 1). Claude never looks for a way around it |
 | `git` or `gh` is not found | Quit the app through the icon next to the clock, perhaps behind the small arrow (the X only hides it), and open it again. If that does not help, restart the PC |
 | "Another installation in progress" | Run the installer as administrator |
 | Empty or frozen window | Restart, then Help, "Check for Updates" |
