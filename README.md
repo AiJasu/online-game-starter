@@ -14,6 +14,8 @@ They are free. Do not make them now. Claude opens the right page and helps you w
 | [itch.io](https://itch.io) | Sends the game to your friends | When there is something to play |
 | [Google](https://accounts.google.com/signup) | A shared list for your friends' ideas | When your friends have ideas |
 
+If you choose the game engine Unity later, it needs a free account too.
+
 ## Start
 
 1. Open the Claude app and click **Code**.
@@ -25,7 +27,7 @@ They are free. Do not make them now. Claude opens the right page and helps you w
 Download https://github.com/AiJasu/online-game-starter/archive/refs/heads/main.zip and unpack it so that C:\dev\setup\CLAUDE-SETUP.md exists. Then read that file and do part 1 with me.
 ```
 
-5. Do what Claude asks. It does the rest itself.
+5. Do what Claude asks. It does the rest itself: it installs two free tools, makes the folder `C:\dev` and asks before it changes your Claude settings.
 
 ## After the setup
 

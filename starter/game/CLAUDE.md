@@ -30,6 +30,7 @@ throwaway tests. They are never uploaded and never grow into the real game:
 
 **Web pages, such as a quick test, open in Chrome if he has it** (row "His PC"), never in the default browser, and in
 the tab that is already open. With Claude's Chrome extension try the page there yourself, otherwise in the app's own browser.
+If he has Chrome without the extension, offer it once, at the first quick test (`docs/CLAUDE-SETUP.md`, "Chrome").
 
 How this engine behaves: @docs/ENGINE-NOTES.md
 

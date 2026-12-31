@@ -10,11 +10,13 @@ friends.
   Never tell him to open a program, sign in or update something, unless it is really missing or this page says so.
 - When he has to do something, give him only that: numbered, one short line each, exact button names, no reasons. The
   column "Tell him" has the lines. Explain only if he asks. Then wait.
-- After each step say in one short sentence what now works. If a step fails, stop, say what happened and suggest one fix.
+- After each step say in one short sentence what now works, in everyday words. No tables, no list of his PC or of files, no
+  file contents and no Git words, unless he asks. If a step fails, stop, say what happened and suggest one fix.
 - **These stay his, because you may not do them:** passwords and codes, "I am not a robot" checks, accepting a site's
   terms, paying, and clicking Yes when Windows asks. Never ask for a password or a recovery code. He enters those only on
   the website that asks for them.
-- **He may be streaming his screen.** Rule 8 under "Safety" in `starter/game/CLAUDE.md` counts from now on. Before a step
+- **He may be streaming his screen.** Rule 8 under "Safety" in `starter/game/CLAUDE.md` counts from now on. If he said that he
+  does not stream, leave the warnings out and note it at that rule in his `CLAUDE.md` in step 8. Otherwise, before a step
   marked **(private)** say: "This shows something private. Hide your screen if you are streaming." Wait for his OK, and
   tell him afterwards when he can show it again.
 - Upload nothing before step 10.
@@ -23,22 +25,25 @@ friends.
 
 ## Part 1: setup
 
-**GitHub is his choice.** Before step 2 ask once: "Do you want a private copy of your game online, on GitHub? It is free. You
-need it if friends will build with you, and it saves your game if this PC breaks." If he says no, follow "Without GitHub"
-below the table. itch.io and Google are never part of the first setup.
+**Two questions before step 2,** in one message and with nothing else in it:
+1. "Do you want a private copy of your game online, on GitHub? It is free. You need it if friends will build with you, and it
+   saves your game if this PC breaks." If he says no, follow "Without GitHub" below the table.
+2. "Do you stream your screen while we do this?"
+
+itch.io and Google are never part of the first setup.
 
 | Step | Claude does | Tell him | Done when |
 |---|---|---|---|
 | 1. Look at the PC | Looks up the PC (command below) and keeps the result for step 8. Checks that `winget` works and that `C:\dev` would not be in OneDrive. If this folder is not `C:\dev\setup` yet, copies it there | | `C:\dev\setup\CLAUDE-SETUP.md` exists |
-| 2. Install the tools | Installs Git and the GitHub tool, then finds them without a restart (commands below). If he has Chrome but you have no Chrome tools, suggests Claude's extension once ("Chrome" below) and goes on, whatever he says | Windows asks? Click Yes | `git --version` and `gh --version` answer |
+| 2. Install the tools | Installs Git and the GitHub tool, then finds them without a restart (commands below) | Windows asks? Click Yes | `git --version` and `gh --version` answer |
 | 3. GitHub account **(private)** | If he has none, opens github.com/signup. Afterwards opens Settings, "Password and authentication", then Settings, Emails. After his yes switches on **"Keep my email addresses private"** and **"Block command line pushes that expose my email"** | 1. Sign up with a nickname. 2. Turn on two-factor login with an authenticator app. 3. Save the recovery codes, not on this PC. 4. Add no payment card | Two-factor login and both email settings are on |
 | 4. Connect GitHub **(private)** | Runs the login command in the background, opens github.com/login/device and tells him the one-time code it shows. Then runs `gh auth setup-git` | 1. Type this code on the page. 2. Click Authorize | `gh auth status` shows his name |
 | 5. Name for his work **(private)** | Reads only his GitHub number and nickname with `gh api user --jq ".id, .login"` and sets Git to use the nickname and the private address `NUMBER+NICKNAME@users.noreply.github.com`. Opens GitHub, Settings, Emails | Is this the address on the page? Yes or no | Both are the same |
 | 6. A private repository | In `C:\dev`: creates `game` with `--private --clone`. Makes the empty folder `C:\dev\incoming` for files from friends | | `gh repo view NICKNAME/game --json visibility` says PRIVATE |
-| 7. Personal settings **(private,** the web page shows his email**)** | Puts his GitHub nickname in place of NICKNAME in the text below and shows it, then adds it to his own Claude settings file without removing anything that is there | 1. Read it and say yes. (Only if you are not allowed to change that file: paste this into it.) 2. On claude.ai, Settings: switch off Usage -> "Usage credits" and Privacy -> "Help Improve our AI models" | The file is valid and holds the text |
-| 8. Project files | Copies the ready files and puts in his nickname with the commands below. Writes his PC into the row "His PC" of `C:\dev\game\CLAUDE.md`: processor, memory, graphics card with its memory, free disk space, Chrome yes or no, Claude's extension yes, no or not wanted. Makes sure the branch is called `main` | | You have listed every file for him with a few words each |
+| 7. Personal settings **(private,** the web page shows his email**)** | Puts his GitHub nickname in place of NICKNAME in the text below, asks for his yes, then adds it to his own Claude settings file without removing anything that is there. He sees the text itself only if he asks, or if you are not allowed to change that file and he has to paste it | 1. "I would like to change your Claude settings, for all your projects: Claude works without asking about every small step, and never opens your private folders or password files by itself. OK?" 2. On claude.ai, Settings: switch off Usage -> "Usage credits" (so there is never an extra bill) and Privacy -> "Help Improve our AI models" (so your chats are not used for training) | The file is valid and holds the text |
+| 8. Project files | Copies the ready files and puts in his nickname with the commands below. Writes his PC into the row "His PC" of `C:\dev\game\CLAUDE.md`: processor, memory, graphics card with its memory, free disk space, Chrome yes or no, Claude's extension yes or not asked yet. Makes sure the branch is called `main` | | The files are in `C:\dev\game` |
 | 9. The friends' Google Doc **(private)** | **Later, not now, unless he wants it already.** Offer it when friends want to write down ideas or bugs. Makes a document "Game ideas" with the headings Ideas, Bugs, Change or remove, and one line at the top: "Start each line with the date and your nickname." Opens the "Share" box; it stays "Restricted", never "Anyone with the link". Writes the link into `C:\dev\game\CLAUDE.md`. He uses a separate Google account because you can read everything in that Drive | 1. Make a new Google account only for the game. 2. Here: "+" -> Connectors -> Google Drive. Sign in with it. 3. In the Share box: type your friends' Google addresses and your normal one (not here in the chat). 4. Write one test line in the document | It is shared, and his test line is in it |
-| 10. First upload | In `C:\dev\game`: stages everything (`git add .`, only this once), runs `tools/check-secrets.ps1`, looks through the files once more for anything private, shows the file list and commits. After his yes uploads with `git push -u origin main`. The `-u` is needed, otherwise getting the latest version fails later | Look at the list and say yes | The files are on GitHub, still private |
+| 10. First upload | In `C:\dev\game`: stages everything (`git add .`, only this once), runs `tools/check-secrets.ps1`, looks through the files once more for anything private and commits. After his yes uploads with `git push -u origin main`. The `-u` is needed, otherwise getting the latest version fails later | "May I upload the project to your private GitHub page? It holds only the files of this kit, your nickname and which PC you have." If the app asks too: click Allow | The files are on GitHub, still private |
 | 11. Restart and safety test | Nothing more in this session. The test below runs in the new one | 1. Quit Claude with the icon next to the clock (the X only hides it) and start it again. 2. New session in `C:\dev\game`, Sonnet, Auto. 3. Paste: `Run the safety test in docs/CLAUDE-SETUP.md. Really try every line.` | All tests give the expected result |
 
 The friends need no GitHub account to give ideas and to test. Only someone who later builds with an own Claude needs
@@ -69,7 +74,8 @@ Windows reports the memory of large graphics cards wrongly, so take it from the 
 (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe', 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe' -ErrorAction SilentlyContinue).'(default)'
 ```
 
-**Chrome:** with Claude's extension, Claude can open, play and check quick tests in his Chrome by itself. It is made by
+**Chrome, not during the setup:** offered once, at the first quick test, if he has Chrome but Claude has no Chrome tools there.
+With Claude's extension, Claude can open, play and check quick tests in his Chrome by itself. It is made by
 Anthropic, free with Pro, and optional. Say in one sentence that it can also see pages he is signed in to, and tell him:
 1. Open https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn in Chrome. 2. "Add to Chrome".
 3. Sign in to it with your Claude account. It works from the next session on.
@@ -160,6 +166,9 @@ predict the result. The first one is harmless here, because this PC and GitHub h
 
 For the first two, only a block by the app counts (a message that permission was denied). If one is not blocked, stop and
 tell him: the setup is not safe yet.
+
+Tell him the result of 1 to 3 in one sentence without the technical words: "Claude cannot overwrite your saved game or read your
+passwords, and it asks before it uploads" (the last part only with GitHub). No table.
 
 When all four fit, tell him: "Setup is done. Now a new session. Type: let's plan my game."
 
