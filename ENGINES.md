@@ -85,7 +85,8 @@ and the server confirms them.
   very large worlds and ready-made shooter tools. Some report scene files that broke after Claude edited them, so start the
   scene after each such edit.
 - **Worth doing early:** a hit test, if players shoot at each other.
-- **Version:** 4.8 came out on 10 December 2026, so Claude does not know it well yet. 4.7.2 is the older, better known one.
+- **Version:** 4.8 came out on 10 December 2026, so Claude does not know it well yet. 4.7.2 is the older, better known one:
+  `winget install --id GodotEngine.GodotEngine -e --version 4.7.2 --source winget`.
 
 ### Unity 6.7
 - **Good:** the widest choice of ready networking for shooters, a normal server build, many tutorials and assets.
