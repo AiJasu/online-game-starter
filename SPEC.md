@@ -58,8 +58,8 @@ Anthropic's own figures, December 2026.)
 On a small plan Claude says once what it costs. It looks up the plan and what is left only when that would change
 something (`CLAUDE.md`, "Model and effort"). Everyone uses their own account.
 
-**Each time he works:** open the Code tab, folder `C:\dev\game`, new session. The app may remember an earlier choice in the
-menus for model and mode. Then just say what he wants, or "what is next?". Esc stops Claude.
+**Each time he works:** open the Code tab, new session, folder `C:\dev\game`, Sonnet, Medium, Auto. The app may remember an
+earlier choice in the menus. Then just say what he wants, or "what is next?". Esc stops Claude.
 
 **To make the limit last:** put a new wish into one message (what, where, how it should feel) instead of ten small
 ones. Small tweaks afterwards may come one by one. When Claude says the task is saved, open a new session or type `/clear`, then say "what is next?". Nothing is lost:

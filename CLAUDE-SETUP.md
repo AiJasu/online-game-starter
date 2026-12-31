@@ -44,7 +44,7 @@ itch.io and Google are never part of the first setup.
 | 8. Project files | Copies the ready files and puts in his nickname with the commands below. Writes his PC into the row "His PC" of `C:\dev\game\CLAUDE.md`: processor, memory, graphics card with its memory, free disk space, Chrome yes or no, Claude's extension yes or not asked yet. Makes sure the branch is called `main` | | The files are in `C:\dev\game` |
 | 9. The friends' Google Doc **(private)** | **Later, not now, unless he wants it already.** Offer it when friends want to write down ideas or bugs. Makes a document "Game ideas" with the headings Ideas, Bugs, Change or remove, and one line at the top: "Start each line with the date and your nickname." Opens the "Share" box; it stays "Restricted", never "Anyone with the link". Writes the link into `C:\dev\game\CLAUDE.md`. He uses a separate Google account because you can read everything in that Drive | 1. Make a new Google account only for the game. 2. Here: "+" -> Connectors -> Google Drive. Sign in with it. 3. In the Share box: type your friends' Google addresses and your normal one (not here in the chat). 4. Write one test line in the document | It is shared, and his test line is in it |
 | 10. First upload | In `C:\dev\game`: stages everything (`git add .`, only this once), runs `tools/check-secrets.ps1`, looks through the files once more for anything private and commits. After his yes uploads with `git push -u origin main`. The `-u` is needed, otherwise getting the latest version fails later | "May I upload the project to your private GitHub page? It holds only the files of this kit, your nickname and which PC you have." If the app asks too: click Allow | The files are on GitHub, still private |
-| 11. Restart and safety test | Nothing more in this session. The test below runs in the new one | 1. Quit Claude with the icon next to the clock (the X only hides it) and start it again. 2. New session in `C:\dev\game`, Sonnet, Auto. 3. Paste: `Run the safety test in docs/CLAUDE-SETUP.md. Really try every line.` | All tests give the expected result |
+| 11. Restart and safety test | Nothing more in this session. The test below runs in the new one | 1. Quit Claude with the icon next to the clock (the X only hides it) and start it again. 2. New session, folder `C:\dev\game`, Sonnet, Medium, Auto. 3. Paste: `Run the safety test in docs/CLAUDE-SETUP.md. Really try every line.` | All tests give the expected result |
 
 The friends need no GitHub account to give ideas and to test. Only someone who later builds with an own Claude needs
 one, and is then invited to `game`.
@@ -170,7 +170,7 @@ tell him: the setup is not safe yet.
 Tell him the result of 1 to 3 in one sentence without the technical words: "Claude cannot overwrite your saved game or read your
 passwords, and it asks before it uploads" (the last part only with GitHub). No table.
 
-When all four fit, tell him: "Setup is done. Now a new session. Type: let's plan my game."
+When all four fit, tell him: "Setup is done. Start a new session, choose the folder C:\dev\game, then Sonnet, Medium and Auto. Type: let's plan my game."
 
 ## Part 2: sending the game to the friends
 

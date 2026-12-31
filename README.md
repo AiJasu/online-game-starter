@@ -16,11 +16,11 @@ They are free. Do not make them now. Claude opens the right page and helps you w
 
 If you choose the game engine Unity later, it needs a free account too.
 
-## Start
+## 1. Set it up (once)
 
 1. Open the Claude app and click **Code**.
-2. Start a new session. Any folder is fine.
-3. Next to the text box, choose **Sonnet** and **Auto**.
+2. Start a new session. It is only for the setup, so any folder is fine.
+3. Next to the text box, choose the model **Sonnet**, the effort **Medium** and the mode **Auto**.
 4. Copy this text, paste it into Claude and press Enter:
 
 ```text
@@ -29,9 +29,14 @@ Download https://github.com/AiJasu/online-game-starter/archive/refs/heads/main.z
 
 5. Do what Claude asks. It does the rest itself: it installs two free tools, makes the folder `C:\dev` and asks before it changes your Claude settings.
 
-## After the setup
+## 2. Make your game (every time)
 
-Start a new session, choose the folder `C:\dev\game` and type what you want. For example:
+Your game is made in the new folder `C:\dev\game`, not in the setup session.
+
+1. Click **Code** and start a **new session**.
+2. Choose the folder `C:\dev\game`.
+3. Choose **Sonnet**, **Medium** and **Auto** again, if they are not already chosen.
+4. Type what you want. For example:
 
 | You want to | Type |
 |---|---|
@@ -40,7 +45,7 @@ Start a new session, choose the folder `C:\dev\game` and type what you want. For
 | Continue | `what is next?` |
 | Send the game to your friends | `send it to my friends` |
 
-Start a new session for each big task.
+Start a new session for each big task, always in `C:\dev\game`.
 
 **Do you stream?** Claude stays out of your private folders and tells you when to hide the screen.
 
