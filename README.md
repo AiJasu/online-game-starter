@@ -2,12 +2,9 @@
 
 You say what you want, Claude builds it. You do not need to know how to program.
 
-## What you need
+## Accounts
 
-- A PC with Windows 11
-- The [Claude app](https://claude.com/download) with a paid plan. Pro is enough to start.
-
-You also need these free accounts. **Do not make them now.** Claude opens the right page and helps you when it is time.
+You need these free accounts later. **Do not make them now.** Claude opens the right page and helps you when it is time.
 
 | Account | What it is for | When |
 |---|---|---|
