@@ -1,0 +1,749 @@
+# Recordings of the Free Firearms SFX Library by Ben Jaszczak, CC0. After each gun its files, without the words that repeat
+# 1911	1911, handgun, pistol, semi automatic, .45
+1911/A_0	Load mag
+1911/A_1	unload mag
+1911/A_2	insert empty mag
+1911/A_3	detach empty mag
+1911/A_4	insert loaded mag
+1911/A_5	detach loaded mag
+1911/A_6	pull back slide
+1911/A_7	pull back slide empty mag
+1911/A_8	pull back slide loaded mag
+1911/A_9	release slide
+1911/A_10	release slide empty mag
+1911/A_11	release slide loaded mag
+1911/A_12	lock back slide
+1911/A_13	lock back slide empty mag
+1911/A_14	lock back slide loaded mag
+1911/A_15	drop slide
+1911/A_16	drop slide empty mag
+1911/A_17	drop slide loaded mag
+1911/A_18	drop slide loaded mag
+1911/A_19	dry fire
+1911/A_20	trigger pull uncocked
+1911/A_21	trigger pull locked slide
+1911/A_22	insert round into breach
+1911/A_23	insert round into breach
+1911/A_24	full rack
+1911/A_25	full rack empty mag
+1911/A_26	full rack loaded mag
+1911/A_27	0-1/2 cock
+1911/A_28	1/2-full cock
+1911/A_29	0-full cock
+1911/A_30	safety on
+1911/A_31	safety off
+1911/A_32	trigger pull uncocked
+1911/A_33	gunshot, mid distance
+1911/A_34	gunshot, mid distance
+1911/A_35	gunshot, behind shooter
+1911/A_36	gunshot, behind shooter
+1911/A_37	gunshot, right of shooter
+1911/A_38	gunshot, right of shooter
+1911/A_39	gunshot, far distance
+1911/A_40	gunshot, far distance
+1911/A_41	gunshot, near distance
+1911/A_42	gunshot, near distance
+# 1917	Springfield 1917, rifle, bolt action, .30-06
+1917/B_0	load mag
+1917/B_1	bolt up
+1917/B_2	bolt back empty mag
+1917/B_3	bolt back loaded mag
+1917/B_4	bolt forward empty mag
+1917/B_5	bolt forward loaded mag
+1917/B_6	bolt down
+1917/B_7	safety on
+1917/B_8	safety off
+1917/B_9	dry fire
+1917/B_10	full cycle loaded mag
+1917/B_11	trigger pull uncocked
+1917/B_12	release trigger after firing
+1917/B_13	safety on
+1917/B_14	insert round into chamber
+1917/B_15	gunshot, mid distance
+1917/B_16	gunshot, mid distance
+1917/B_17	gunshot, gunshot, behind shooter
+1917/B_18	gunshot, gunshot, behind shooter
+1917/B_19	gunshot, right of shooter
+1917/B_20	gunshot, right of shooter
+1917/B_21	gunshot, far distance
+1917/B_22	gunshot, far distance
+1917/B_23	gunshot, near distance
+1917/B_24	gunshot, near distance
+# AK-47	AK-47, rifle, fully automatic, semi automatic, machine gun, assault rifle, 7.62x39
+AK-47/C_0	pull slide no mag
+AK-47/C_1	release slide no mag
+AK-47/C_2	full cycle no mag
+AK-47/C_3	switch semi to safe
+AK-47/C_4	switch semi to full
+AK-47/C_5	switch safe to full
+AK-47/C_6	switch safe to semi
+AK-47/C_7	dry fire
+AK-47/C_8	trigger release
+AK-47/C_9	uncocked trigger pull
+AK-47/C_10	insert empty mag
+AK-47/C_11	detach empty mag
+AK-47/C_12	pull slide empty mag
+AK-47/C_13	release slide empty mag
+AK-47/C_14	full cycle empty mag
+AK-47/C_15	load round into mag
+AK-47/C_16	unload round from mag
+AK-47/C_17	gunshot, far distance
+AK-47/C_18	gunshots, short burst, far distance
+AK-47/C_19	gunshots, short burst, far distance
+AK-47/C_20	gunshots, short burst, far distance
+AK-47/C_21	gunshots, long burst, far distance
+AK-47/C_22	gunshots, long burst, far distance
+AK-47/C_23	gunshot, far distance, last round
+AK-47/C_24	gunshot, far distance, last round
+AK-47/C_25	gunshot, near distance
+AK-47/C_26	gunshots, short burst, near distance
+AK-47/C_27	gunshots, long burst, near distance
+AK-47/C_28	gunshot, near distance
+AK-47/C_29	gunshots, short burst, near distance
+AK-47/C_30	gunshots, long burst, near distance
+AK-47/C_31	gunshot, mid distance
+AK-47/C_32	gunshots, short burst, mid distance
+AK-47/C_33	gunshots, short burst, mid distance
+AK-47/C_34	gunshots, short burst, mid distance
+AK-47/C_35	gunshots, long burst, mid distance
+AK-47/C_36	gunshots, long burst, mid distance
+AK-47/C_37	gunshot, mid distance, last round
+AK-47/C_38	gunshot, mid distance, last round
+AK-47/C_39	gunshot, behind shooter
+AK-47/C_40	gunshots, short burst, behind shooter
+AK-47/C_41	gunshots, long burst, behind shooter
+AK-47/C_42	gunshot, behind shooter
+AK-47/C_43	gunshots, short burst, behind shooter
+AK-47/C_44	gunshots, long burst, behind shooter
+AK-47/C_45	gunshot, right of shooter
+AK-47/C_46	gunshot, short burst, right of shooter
+AK-47/C_47	gunshot, long burst, right of shooter
+AK-47/C_48	gunshot, right of shooter
+AK-47/C_49	gunshot, short burst, right of shooter
+AK-47/C_50	gunshot, long burst, right of shooter
+# AR-15	AR-15, M4, rifle, carbine, semi automatic, assault rifle, .223, 5.56x45
+AR-15/D_0	load mag
+AR-15/D_1	unload mag
+AR-15/D_2	insert empty mag
+AR-15/D_3	detach empty mag
+AR-15/D_4	insert loaded mag
+AR-15/D_5	detach loaded mag
+AR-15/D_6	pull back bolt no mag
+AR-15/D_7	release bolt no mag
+AR-15/D_8	full rack no mag
+AR-15/D_9	pull back bolt empty mag
+AR-15/D_10	return charging handle
+AR-15/D_11	drop bolt empty mag
+AR-15/D_12	drop bolt no mag
+AR-15/D_13	drop bolt loaded
+AR-15/D_14	full rack loaded mag
+AR-15/D_15	full rack loaded mag take two
+AR-15/D_16	dry fire
+AR-15/D_17	extend stock
+AR-15/D_18	collapse stock
+AR-15/D_19	safety on
+AR-15/D_20	safety off
+AR-15/D_21	trigger pull uncocked
+AR-15/D_22	release trigger after firing
+AR-15/D_23	gunshot, mid distance
+AR-15/D_24	gunshot, mid distance
+AR-15/D_25	gunshot, far distance
+AR-15/D_26	gunshot, far distance
+AR-15/D_27	gunshot, behind shooter
+AR-15/D_28	gunshot, right of shooter
+AR-15/D_29	gunshot, behind shooter
+AR-15/D_30	gunshot, right of shooter
+AR-15/D_31	gunshot, near distance
+AR-15/D_32	gunshot, near distance
+# Arisaka	Arisaka, rifle, bolt action, .30-06
+Arisaka/E_0	load mag
+Arisaka/E_1	open mag hatch
+Arisaka/E_2	close mag hatch
+Arisaka/E_3	bolt up
+Arisaka/E_4	bolt back unloaded mag
+Arisaka/E_5	bolt back loaded mag
+Arisaka/E_6	bolt forward unloaded mag
+Arisaka/E_7	bolt forward loaded mag
+Arisaka/E_8	bolt down
+Arisaka/E_9	dry fire
+Arisaka/E_10	safety on
+Arisaka/E_11	safety off
+Arisaka/E_12	full cycle unloaded mag
+Arisaka/E_13	full cycle loaded mag
+Arisaka/E_14	trigger pull uncocked
+Arisaka/E_15	release trigger after firing
+Arisaka/E_16	gunshot, mid distance
+Arisaka/E_17	gunshot, far distance
+Arisaka/E_18	gunshot, mid distance
+Arisaka/E_19	gunshot, far distance
+Arisaka/E_20	gunshot, behind shooter
+Arisaka/E_21	gunshot, right of shooter
+Arisaka/E_22	gunshot, near distance
+Arisaka/E_23	gunshot, behind shooter
+Arisaka/E_24	gunshot, right of shooter
+Arisaka/E_25	gunshot, near distance
+# Bersa	Bersa, handgun, pistol, semi automatic, .380
+Bersa/F_0	load rounds into mag
+Bersa/F_1	remove rounds from mag
+Bersa/F_2	insert mag
+Bersa/F_3	detach mag
+Bersa/F_4	insert mag loaded
+Bersa/F_5	detach mag loaded
+Bersa/F_6	pull slide to rear
+Bersa/F_7	pull slide to rear empty mag
+Bersa/F_8	pull slide to rear loaded mag
+Bersa/F_9	release slide
+Bersa/F_10	release slide empty mag
+Bersa/F_11	release slide loaded mag
+Bersa/F_12	lock back slide
+Bersa/F_13	lock back slide empty mag
+Bersa/F_14	lock back slide loaded mag
+Bersa/F_15	drop slide
+Bersa/F_16	drop slide empty mag
+Bersa/F_17	drop slide loaded mag
+Bersa/F_18	0-1/2 cock
+Bersa/F_19	1/2-full cock
+Bersa/F_20	0-full cock
+Bersa/F_21	decock
+Bersa/F_22	safety switch off
+Bersa/F_23	SA dry fire
+Bersa/F_24	DA dry fire
+Bersa/F_25	half cock dry fire
+Bersa/F_26	trigger pull uncocked
+Bersa/F_27	full trigger release
+Bersa/F_28	reset trigger release
+Bersa/F_29	trigger pull locked back slide
+Bersa/F_30	trigger pull reset position
+Bersa/F_31	full rack
+Bersa/F_32	full rack empty mag
+Bersa/F_33	full rack loaded mag
+Bersa/F_34	insert round manually into breach
+Bersa/F_35	load mag
+Bersa/F_36	unload mag
+Bersa/F_37	0-full cock
+Bersa/F_38	trigger pull uncocked
+Bersa/F_39	release trigger after firing
+Bersa/F_40	gunshot, gunshot, mid distance
+Bersa/F_41	gunshot, gunshot, mid distance
+Bersa/F_42	gunshot, gunshot, far distance
+Bersa/F_43	gunshot, gunshot, far distance
+Bersa/F_44	gunshot, behind shooter
+Bersa/F_45	gunshot, behind shooter
+Bersa/F_46	gunshot, near distance
+Bersa/F_47	gunshot, near distance
+# Carl Gustav M45_Swedish K	Carl Gustav M45, Swedish K, rifle, fully automatic, machine gun, sub machine gun, 9mm
+Carl Gustav M45_Swedish K/G_0	open stock
+Carl Gustav M45_Swedish K/G_1	close stock
+Carl Gustav M45_Swedish K/G_2	lock back bolt no mag
+Carl Gustav M45_Swedish K/G_3	dry fire no mag
+Carl Gustav M45_Swedish K/G_4	safety on
+Carl Gustav M45_Swedish K/G_5	safety off
+Carl Gustav M45_Swedish K/G_6	trigger release
+Carl Gustav M45_Swedish K/G_7	uncocked trigger pull
+Carl Gustav M45_Swedish K/G_8	insert empty mag
+Carl Gustav M45_Swedish K/G_9	detach empty mag
+Carl Gustav M45_Swedish K/G_10	lock back bolt empty mag
+Carl Gustav M45_Swedish K/G_11	load round into mag
+Carl Gustav M45_Swedish K/G_12	unload round from mag
+Carl Gustav M45_Swedish K/G_13	gunshot, far distance
+Carl Gustav M45_Swedish K/G_14	gunshot, mid distance
+Carl Gustav M45_Swedish K/G_15	gunshots, short burst, far distance
+Carl Gustav M45_Swedish K/G_16	gunshots, short burst, mid distance
+Carl Gustav M45_Swedish K/G_17	gunshots, long burst, far distance
+Carl Gustav M45_Swedish K/G_18	gunshots, long burst, mid distance
+Carl Gustav M45_Swedish K/G_19	gunshot, far distance
+Carl Gustav M45_Swedish K/G_20	gunshot, mid distance
+Carl Gustav M45_Swedish K/G_21	gunshots, short burst, far distance
+Carl Gustav M45_Swedish K/G_22	gunshots, short burst, mid distance
+Carl Gustav M45_Swedish K/G_23	gunshots, long burst, far distance
+Carl Gustav M45_Swedish K/G_24	gunshots, long burst, mid distance
+Carl Gustav M45_Swedish K/G_25	gunshot, near distance
+Carl Gustav M45_Swedish K/G_26	gunshot, behind shooter
+Carl Gustav M45_Swedish K/G_27	gunshots, short burst, near distance
+Carl Gustav M45_Swedish K/G_28	gunshots, short burst, behind shooter
+Carl Gustav M45_Swedish K/G_29	gunshots, long burst, near distance
+Carl Gustav M45_Swedish K/G_30	gunshots, long burst, behind shooter
+Carl Gustav M45_Swedish K/G_31	gunshot, near distance
+Carl Gustav M45_Swedish K/G_32	gunshot, behind shooter
+Carl Gustav M45_Swedish K/G_33	gunshots, short burst, near distance
+Carl Gustav M45_Swedish K/G_34	gunshots, short burst, behind shooter
+Carl Gustav M45_Swedish K/G_35	gunshots, long burst, near distance
+Carl Gustav M45_Swedish K/G_36	gunshots, long burst, behind shooter
+# Charles Daly	Charles Daly, CD, FTAW, shotgun, pump action, 12 gauge
+Charles Daly/H_0	open action empty mag
+Charles Daly/H_1	close action empty mag
+Charles Daly/H_2	full cycle empty mag
+Charles Daly/H_3	load mag
+Charles Daly/H_4	open action loaded mag
+Charles Daly/H_5	close action loaded mag
+Charles Daly/H_6	full cycle loaded mag
+Charles Daly/H_7	insert round into breach
+Charles Daly/H_8	dry fire
+Charles Daly/H_9	trigger pull uncocked
+Charles Daly/H_10	release trigger after firing
+Charles Daly/H_11	safety on
+Charles Daly/H_12	safety off
+Charles Daly/H_13	unlock action
+Charles Daly/H_14	gunshot, mid distance
+Charles Daly/H_15	gunshot, far distance
+Charles Daly/H_16	gunshot, mid distance
+Charles Daly/H_17	gunshot, far distance
+Charles Daly/H_18	gunshot, behind shooter
+Charles Daly/H_19	gunshot, near distance
+Charles Daly/H_20	gunshot, behind shooter
+Charles Daly/H_21	gunshot, near distance
+# Marlin 336	Marlin 336, rifle, carbine, lever action, .30-30
+Marlin 336/I_0	load mag
+Marlin 336/I_1	lever down empty mag
+Marlin 336/I_2	lever down loaded mag
+Marlin 336/I_3	lever up empty mag
+Marlin 336/I_4	lever up loaded mag
+Marlin 336/I_5	0-1/2 cock
+Marlin 336/I_6	1/2-full cock
+Marlin 336/I_7	0-full cock
+Marlin 336/I_8	dry fire
+Marlin 336/I_9	full cycle empty mag
+Marlin 336/I_10	full cycle loaded mag
+Marlin 336/I_11	trigger pull uncocked
+Marlin 336/I_12	release trigger after firing
+Marlin 336/I_13	let hammer down
+Marlin 336/I_14	insert round into chamber
+Marlin 336/I_15	gunshot, mid distance
+Marlin 336/I_16	gunshot, far distance
+Marlin 336/I_17	gunshot, mid distance
+Marlin 336/I_18	gunshot, far distance
+Marlin 336/I_19	gunshot, behind shooter
+Marlin 336/I_20	gunshot, near distance
+Marlin 336/I_21	gunshot, behind shooter
+Marlin 336/I_22	gunshot, near distance
+# Marvel Suppressed .22 Handgun	supressed, silenced, handgun, pistol, semi automatic, .22, gunshot
+Marvel Suppressed .22 Handgun/J_0	mid distance
+Marvel Suppressed .22 Handgun/J_1	behind shooter
+Marvel Suppressed .22 Handgun/J_2	right of shooter
+Marvel Suppressed .22 Handgun/J_3	far distance
+Marvel Suppressed .22 Handgun/J_4	mid distance
+# Model 12	Winchester, Model 12, shotgun, pump action, 12 gauge
+Model 12/K_0	open action empty mag
+Model 12/K_1	close action empty mag
+Model 12/K_2	full cycle empty mag
+Model 12/K_3	load mag
+Model 12/K_4	open action loaded mag
+Model 12/K_5	close action loaded mag
+Model 12/K_6	full cycle loaded mag
+Model 12/K_7	dry fire
+Model 12/K_8	trigger pull uncocked
+Model 12/K_9	release trigger after firing
+Model 12/K_10	safety on
+Model 12/K_11	safety off
+Model 12/K_12	unlock action
+Model 12/K_13	insert round into chamber
+Model 12/K_14	return action to unlocked position
+Model 12/K_15	gunshot, mid distance
+Model 12/K_16	gunshot, far distance
+Model 12/K_17	gunshot, mid distance
+Model 12/K_18	gunshot, far distance
+Model 12/K_19	gunshot, behind shooter
+Model 12/K_20	gunshot, near distance
+Model 12/K_21	gunshot, behind shooter
+Model 12/K_22	gunshot, near distance
+# Model 1894	Winchester, Model 1894, rifle, lever action, .32 Winchester Special
+Model 1894/L_0	load mag
+Model 1894/L_1	lever down empty mag
+Model 1894/L_2	lever down loaded mag
+Model 1894/L_3	lever up empty mag
+Model 1894/L_4	lever up loaded mag
+Model 1894/L_5	0-1/2 cock
+Model 1894/L_6	0-1/2 cock take two
+Model 1894/L_7	1/2-full cock
+Model 1894/L_8	0-full cock
+Model 1894/L_9	dry fire
+Model 1894/L_10	full cycle empty mag
+Model 1894/L_11	full cycle loaded mag
+Model 1894/L_12	release trigger after firing
+Model 1894/L_13	trigger pull uncocked
+Model 1894/L_14	let hammer down
+Model 1894/L_15	insert round into chamber
+Model 1894/L_16	gunshot, mid distance
+Model 1894/L_17	gunshot, far distance
+Model 1894/L_18	gunshot, mid distance
+Model 1894/L_19	gunshot, far distance
+Model 1894/L_20	gunshot, behind shooter
+Model 1894/L_21	gunshot, near distance
+Model 1894/L_22	gunshot, behind shooter
+Model 1894/L_23	gunshot, near distance
+# Mosin Nagant	Mosin Nagant, rifle, bolt action, 7.62x54
+Mosin Nagant/M_0	insert round into chamber
+Mosin Nagant/M_1	load mag
+Mosin Nagant/M_2	bolt up
+Mosin Nagant/M_3	bolt back empty mag
+Mosin Nagant/M_4	bolt back loaded mag
+Mosin Nagant/M_5	bolt forward empty mag
+Mosin Nagant/M_6	bolt forward loaded mag
+Mosin Nagant/M_7	bolt down
+Mosin Nagant/M_8	open mag hatch
+Mosin Nagant/M_9	close mag hatch
+Mosin Nagant/M_10	dry fire
+Mosin Nagant/M_11	safety off
+Mosin Nagant/M_12	recock manually
+Mosin Nagant/M_13	full cycle empty mag
+Mosin Nagant/M_14	full cycle loaded mag
+Mosin Nagant/M_15	release trigger after firing
+Mosin Nagant/M_16	trigger pull uncocked
+Mosin Nagant/M_17	safety on
+Mosin Nagant/M_18	insert round into breach
+Mosin Nagant/M_19	gunshot, near distance
+Mosin Nagant/M_20	gunshot, behind shooter
+Mosin Nagant/M_21	gunshot, near distance
+Mosin Nagant/M_22	gunshot, behind shooter
+Mosin Nagant/M_23	gunshot, far distance
+Mosin Nagant/M_24	gunshot, mid distance
+Mosin Nagant/M_25	gunshot, far distance
+Mosin Nagant/M_26	gunshot, mid distance
+# Mossberg	Mossberg, Model 190, shotgun, bolt action, 12 gauge
+Mossberg/N_0	load mag
+Mossberg/N_1	unload mag
+Mossberg/N_2	insert empty mag
+Mossberg/N_3	detach empty mag
+Mossberg/N_4	bolt up
+Mossberg/N_5	bolt back no mag
+Mossberg/N_6	bolt back empty mag
+Mossberg/N_7	bolt forward no mag
+Mossberg/N_8	bolt forward empty mag
+Mossberg/N_9	bolt down
+Mossberg/N_10	insert loaded mag
+Mossberg/N_11	detach loaded mag
+Mossberg/N_12	insert round into chamber
+Mossberg/N_13	bolt back loaded mag
+Mossberg/N_14	bolt forward loaded mag
+Mossberg/N_15	full cycle loaded mag
+Mossberg/N_16	full cycle empty mag
+Mossberg/N_17	full cycle no mag
+Mossberg/N_18	dry fire
+Mossberg/N_19	safety on
+Mossberg/N_20	safety off
+Mossberg/N_21	trigger pull uncocked
+Mossberg/N_22	release trigger after firing
+Mossberg/N_23	gunshot, mid distance
+Mossberg/N_24	gunshot, far distance
+Mossberg/N_25	gunshot, mid distance
+Mossberg/N_26	gunshot, far distance
+Mossberg/N_27	gunshot, behind shooter
+Mossberg/N_28	gunshot, near distance
+Mossberg/N_29	gunshot, behind shooter
+Mossberg/N_30	gunshot, near distance
+# Nova	Benelli, Nova, shotgun, pump action, 12 gauge
+Nova/O_0	open action empty mag
+Nova/O_1	close action empty mag
+Nova/O_2	full cycle empty mag
+Nova/O_3	load mag
+Nova/O_4	open action loaded mag
+Nova/O_5	close action loaded mag
+Nova/O_6	full cycle loaded mag
+Nova/O_7	insert round into chamber
+Nova/O_8	dry fire
+Nova/O_9	trigger pull uncocked
+Nova/O_10	release trigger after firing
+Nova/O_11	safety on
+Nova/O_12	safety off
+Nova/O_13	unlock action
+Nova/O_14	gunshot, mid distance
+Nova/O_15	gunshot, far distance
+Nova/O_16	gunshot, mid distance
+Nova/O_17	gunshot, far distance
+Nova/O_18	gunshot, behind shooter
+Nova/O_19	gunshot, near distance
+Nova/O_20	gunshot, behind shooter
+Nova/O_21	gunshot, near distance
+# PPSh	PPSh, rifle, fully automatic, machine gun, sub machine gun, 7.62x25 Tokarev
+PPSh/P_0	lock back bolt no mag
+PPSh/P_1	dry fire no mag
+PPSh/P_2	safety on
+PPSh/P_3	safety off
+PPSh/P_4	trigger release
+PPSh/P_5	uncocked trigger pull
+PPSh/P_6	insert empty mag
+PPSh/P_7	detach empty mag
+PPSh/P_8	lock back bolt empty mag
+PPSh/P_9	single to full
+PPSh/P_10	load round into mag
+PPSh/P_11	unload round from mag
+PPSh/P_12	gunshot, far distance
+PPSh/P_13	gunshot, mid distance
+PPSh/P_14	gunshot, far distance
+PPSh/P_15	gunshot, mid distance
+PPSh/P_16	gunshots, short burst, far distance
+PPSh/P_17	gunshots, short burst, mid distance
+PPSh/P_18	gunshots, short burst, far distance
+PPSh/P_19	gunshots, short burst, mid distance
+PPSh/P_20	gunshots, long burst, far distance
+PPSh/P_21	gunshots, long burst, far distance
+PPSh/P_22	gunshots, long burst, far distance
+PPSh/P_23	gunshots, long burst, far distance
+PPSh/P_24	gunshot, near distance
+PPSh/P_25	gunshot, behind shooter
+PPSh/P_26	gunshots, short burst, near distance
+PPSh/P_27	gunshots, short burst, behind shooter
+PPSh/P_28	gunshots, long burst, near distance
+PPSh/P_29	gunshots, long burst, behind shooter
+PPSh/P_30	gunshot, near distance
+PPSh/P_31	gunshot, behind shooter
+PPSh/P_32	gunshots, short burst, near distance
+PPSh/P_33	gunshots, short burst, behind shooter
+PPSh/P_34	gunshots, long burst, near distance
+PPSh/P_35	gunshots, long burst, behind shooter
+# Ruger 10.22	Ruger 10/22, rifle, carbine, semi automatic, .22
+Ruger 10.22/Q_0	suppressed gunshots mic at action, indoor
+Ruger 10.22/Q_1	suppressed gunshots mic at muzzle, indoor
+Ruger 10.22/Q_2	insert empty mag
+Ruger 10.22/Q_3	detach empty mag
+Ruger 10.22/Q_4	pull back bolt no mag
+Ruger 10.22/Q_5	pull back bolt empty mag
+Ruger 10.22/Q_6	pull back bolt loaded mag
+Ruger 10.22/Q_7	release bolt no mag
+Ruger 10.22/Q_8	release bolt empty mag
+Ruger 10.22/Q_9	release bolt loaded mag
+Ruger 10.22/Q_10	drop bolt no mag
+Ruger 10.22/Q_11	drop bolt empty mag
+Ruger 10.22/Q_12	drop bolt loaded mag
+Ruger 10.22/Q_13	dry fire
+Ruger 10.22/Q_14	full cycle no mag
+Ruger 10.22/Q_15	full cycle empty mag
+Ruger 10.22/Q_16	full cycle loaded mag
+Ruger 10.22/Q_17	load mag
+Ruger 10.22/Q_18	unload mag
+Ruger 10.22/Q_19	lock back bolt
+Ruger 10.22/Q_20	release trigger after firing
+Ruger 10.22/Q_21	gunshot, mid distance
+Ruger 10.22/Q_22	gunshot, far distance
+Ruger 10.22/Q_23	gunshot, mid distance
+Ruger 10.22/Q_24	gunshot, far distance
+Ruger 10.22/Q_25	gunshot, mid distance, silenced
+Ruger 10.22/Q_26	gunshot, far distance, silenced
+Ruger 10.22/Q_27	gunshot, mid distance, silenced
+Ruger 10.22/Q_28	gunshot, far distance, silenced
+Ruger 10.22/Q_29	gunshot, behind shooter
+Ruger 10.22/Q_30	gunshot, near distance
+Ruger 10.22/Q_31	gunshot, behind shooter
+Ruger 10.22/Q_32	gunshot, near distance
+Ruger 10.22/Q_33	gunshot, behind shooter, silenced
+Ruger 10.22/Q_34	gunshot, near distance, silenced
+# Ruger Mark III	Ruger Mark III, handgun, pistol, semi automatic, .22
+Ruger Mark III/R_0	pull mag spring down
+Ruger Mark III/R_1	let mag spring up
+Ruger Mark III/R_2	load rounds into mag
+Ruger Mark III/R_3	insert mag
+Ruger Mark III/R_4	detach mag
+Ruger Mark III/R_5	insert mag loaded
+Ruger Mark III/R_6	detach mag loaded
+Ruger Mark III/R_7	pull slide to rear
+Ruger Mark III/R_8	pull slide to rear empty mag
+Ruger Mark III/R_9	pull slide to rear loaded mag
+Ruger Mark III/R_10	release slide
+Ruger Mark III/R_11	release slide with empty mag
+Ruger Mark III/R_12	release slide with loaded mag
+Ruger Mark III/R_13	lock back slide
+Ruger Mark III/R_14	lock back slide with empty mag
+Ruger Mark III/R_15	lock back slide with loaded mag
+Ruger Mark III/R_16	drop slide
+Ruger Mark III/R_17	drop slide with empty mag
+Ruger Mark III/R_18	drop slide with loaded mag
+Ruger Mark III/R_19	dry fire
+Ruger Mark III/R_20	release trigger
+Ruger Mark III/R_21	insert round manually into breach
+Ruger Mark III/R_22	full rack
+Ruger Mark III/R_23	full rack empty mag
+Ruger Mark III/R_24	full rack loaded mag
+Ruger Mark III/R_25	load mag
+Ruger Mark III/R_26	unload mag
+Ruger Mark III/R_27	gunshot, mid distance
+Ruger Mark III/R_28	gunshot, far distance
+Ruger Mark III/R_29	gunshot, mid distance
+Ruger Mark III/R_30	gunshot, far distance
+Ruger Mark III/R_31	gunshot, behind shooter
+Ruger Mark III/R_32	gunshot, near distance
+Ruger Mark III/R_33	gunshot, behind shooter
+Ruger Mark III/R_34	gunshot, near distance
+Ruger Mark III/R_35	gunshot, near distance
+# Ruger Single Six	Ruger Single Six, handgun, pistol, revolver, single action, .22
+Ruger Single Six/S_0	open loading gate
+Ruger Single Six/S_1	close loading gate
+Ruger Single Six/S_2	insert shells/turn cylinder
+Ruger Single Six/S_3	extract shells
+Ruger Single Six/S_4	0-first cock
+Ruger Single Six/S_5	First-full cock
+Ruger Single Six/S_6	0-full cock
+Ruger Single Six/S_7	let down hammer manually
+Ruger Single Six/S_8	fire on empty (dry fire)
+Ruger Single Six/S_9	release trigger
+Ruger Single Six/S_10	open loading gate
+Ruger Single Six/S_11	gunshot, mid distance
+Ruger Single Six/S_12	gunshot, far distance
+Ruger Single Six/S_13	gunshot, mid distance
+Ruger Single Six/S_14	gunshot, far distance
+Ruger Single Six/S_15	gunshot, behind shooter
+Ruger Single Six/S_16	gunshot, near distance
+Ruger Single Six/S_17	gunshot, behind shooter
+Ruger Single Six/S_18	gunshot, near distance
+# SKS	Norinco SKS, rifle, carbine, semi automatic, 7.62x39
+SKS/U_0	load mag
+SKS/U_1	lock back bolt empty mag
+SKS/U_2	drop bolt empty mag
+SKS/U_3	pull back slide loaded mag
+SKS/U_4	release slide loaded mag
+SKS/U_5	full rack loaded mag
+SKS/U_6	dry fire
+SKS/U_7	safety on
+SKS/U_8	safety off
+SKS/U_9	trigger pull uncocked
+SKS/U_10	release trigger after firing
+SKS/U_11	insert round into chamber
+SKS/U_12	gunshot, near distance
+SKS/U_13	gunshot, behind shooter
+SKS/U_14	gunshot, near distance
+SKS/U_15	gunshot, behind shooter
+SKS/U_16	gunshot, far distance
+SKS/U_17	gunshot, mid distance, silenced
+SKS/U_18	gunshot, far distance
+SKS/U_19	gunshot, mid distance, silenced
+# Savage 10 .300 Blackout	Savage Model 10, rifle, bolt action, .300 AAC Blackout, 7.62x35
+Savage 10 .300 Blackout/T_0	load mag
+Savage 10 .300 Blackout/T_1	bolt up
+Savage 10 .300 Blackout/T_2	bolt back empty mag
+Savage 10 .300 Blackout/T_3	bolt back loaded mag
+Savage 10 .300 Blackout/T_4	bolt forward empty
+Savage 10 .300 Blackout/T_5	bolt forward loaded mag
+Savage 10 .300 Blackout/T_6	bolt down
+Savage 10 .300 Blackout/T_7	dry fire
+Savage 10 .300 Blackout/T_8	full cycle empty mag
+Savage 10 .300 Blackout/T_9	full cycle loaded mag
+Savage 10 .300 Blackout/T_10	insert round into chamber
+Savage 10 .300 Blackout/T_11	safety on
+Savage 10 .300 Blackout/T_12	safety off
+Savage 10 .300 Blackout/T_13	release trigger after firing
+Savage 10 .300 Blackout/T_14	trigger pull uncocked
+Savage 10 .300 Blackout/T_15	gunshot, suppressed gunshots mic at muzzle, indoor
+Savage 10 .300 Blackout/T_16	gunshot, mid distance
+Savage 10 .300 Blackout/T_17	gunshot, far distance
+Savage 10 .300 Blackout/T_18	gunshot, mid distance
+Savage 10 .300 Blackout/T_19	gunshot, far distance
+Savage 10 .300 Blackout/T_20	gunshot, mid distance, silenced
+Savage 10 .300 Blackout/T_21	gunshot, far distance, silenced
+Savage 10 .300 Blackout/T_22	gunshot, mid distance, silenced
+Savage 10 .300 Blackout/T_23	gunshot, far distance, silenced
+Savage 10 .300 Blackout/T_24	gunshot, behind shooter
+Savage 10 .300 Blackout/T_25	gunshot, near distance
+Savage 10 .300 Blackout/T_26	gunshot, behind shooter
+Savage 10 .300 Blackout/T_27	gunshot, near distance
+Savage 10 .300 Blackout/T_28	gunshot, behind shooter, silenced
+Savage 10 .300 Blackout/T_29	gunshot, near distance, silenced
+Savage 10 .300 Blackout/T_30	gunshot, behind shooter, silenced
+Savage 10 .300 Blackout/T_31	gunshot, near distance, silenced
+# Smith & Wesson 642	Smith & Wesson 642, handgun, pistol, revolver, double action, .38 Special
+Smith & Wesson 642/V_0	Open cylinder
+Smith & Wesson 642/V_1	close cylinder
+Smith & Wesson 642/V_2	insert shells
+Smith & Wesson 642/V_3	extract shells
+Smith & Wesson 642/V_4	spin cylinder
+Smith & Wesson 642/V_5	complete dry fire
+Smith & Wesson 642/V_6	hammer click 1
+Smith & Wesson 642/V_7	hammer click 2
+Smith & Wesson 642/V_8	hammer click 3 (hammer fall)
+Smith & Wesson 642/V_9	flip cylinder open
+Smith & Wesson 642/V_10	flip cylinder closed
+Smith & Wesson 642/V_11	open cylinder loaded
+Smith & Wesson 642/V_12	close cylinder loaded
+Smith & Wesson 642/V_13	spin cylinder loaded
+Smith & Wesson 642/V_14	flip open cylinder loaded
+Smith & Wesson 642/V_15	flip closed cylinder loaded
+Smith & Wesson 642/V_16	spin unloaded cylinder
+Smith & Wesson 642/V_17	take scrapped
+Smith & Wesson 642/V_18	load cylinder
+Smith & Wesson 642/V_19	spin loaded cylinder
+Smith & Wesson 642/V_20	gunshot, mid distance
+Smith & Wesson 642/V_21	gunshot, far distance
+Smith & Wesson 642/V_22	gunshot, mid distance
+Smith & Wesson 642/V_23	gunshot, far distance
+Smith & Wesson 642/V_24	gunshot, behind shooter
+Smith & Wesson 642/V_25	gunshot, near distance
+Smith & Wesson 642/V_26	gunshot, behind shooter
+Smith & Wesson 642/V_27	gunshot, near distance
+# Tikka	Tikka Model T3, rifle, bolt action, .30-06
+Tikka/W_0	load mag
+Tikka/W_1	unload mag
+Tikka/W_2	insert unloaded mag
+Tikka/W_3	detach unloaded mag
+Tikka/W_4	insert loaded mag
+Tikka/W_5	detach loaded mag
+Tikka/W_6	bolt up
+Tikka/W_7	bolt back no mag
+Tikka/W_8	bolt back empty mag
+Tikka/W_9	bolt back loaded mag
+Tikka/W_10	bolt forward no mag
+Tikka/W_11	bolt forward empty mag
+Tikka/W_12	bolt forward loaded mag
+Tikka/W_13	dry fire
+Tikka/W_14	full cycle no mag
+Tikka/W_15	full cycle empty mag
+Tikka/W_16	full cycle loaded mag
+Tikka/W_17	safety on
+Tikka/W_18	safety off
+Tikka/W_19	release trigger after firing
+Tikka/W_20	trigger pull uncocked
+Tikka/W_21	insert round into chamber
+Tikka/W_22	gunshot, mid distance
+Tikka/W_23	gunshot, far distance
+Tikka/W_24	gunshot, mid distance
+Tikka/W_25	gunshot, far distance
+Tikka/W_26	gunshot, behind shooter
+Tikka/W_27	gunshot, near distance
+Tikka/W_28	gunshot, behind shooter
+Tikka/W_29	gunshot, near distance
+# Walther PPQ	Walther PPQ, handgun, pistol, semi automatic, striker, 9mm
+Walther PPQ/X_0	Load mag
+Walther PPQ/X_1	Unload mag
+Walther PPQ/X_2	Insert mag
+Walther PPQ/X_3	Detach mag
+Walther PPQ/X_4	Insert loaded mag
+Walther PPQ/X_5	Detach loaded mag
+Walther PPQ/X_6	Pull back slide
+Walther PPQ/X_7	Pull back slide empty mag
+Walther PPQ/X_8	Pull back slide loaded mag
+Walther PPQ/X_9	Release slide
+Walther PPQ/X_10	Release slide empty mag
+Walther PPQ/X_11	Release slide loaded mag
+Walther PPQ/X_12	Lock back slide
+Walther PPQ/X_13	Lock back slide empty mag
+Walther PPQ/X_14	Lock back slide loaded mag
+Walther PPQ/X_15	Drop slide
+Walther PPQ/X_16	Drop slide empty mag
+Walther PPQ/X_17	Drop slide loaded mag
+Walther PPQ/X_18	Dry fire from full trigger position
+Walther PPQ/X_19	Dry fire from reset trigger position
+Walther PPQ/X_20	take scrapped
+Walther PPQ/X_21	Full cycle
+Walther PPQ/X_22	Full cycle empty mag
+Walther PPQ/X_23	Full cycle loaded mag
+Walther PPQ/X_24	release trigger after firing
+Walther PPQ/X_25	release trigger from reset position
+Walther PPQ/X_26	insert round into chamber
+Walther PPQ/X_27	trigger pull uncocked
+Walther PPQ/X_28	trigger pull locked slide
+Walther PPQ/X_29	gunshot, suppressed gunshots mic at muzzle, indoor
+Walther PPQ/X_30	gunshot, mid distance
+Walther PPQ/X_31	gunshot, far distance
+Walther PPQ/X_32	gunshot, mid distance
+Walther PPQ/X_33	gunshot, far distance
+Walther PPQ/X_34	gunshot, mid distance, silenced
+Walther PPQ/X_35	gunshot, far distance, silenced
+Walther PPQ/X_36	gunshot, mid distance, silenced
+Walther PPQ/X_37	gunshot, far distance, silenced
+Walther PPQ/X_38	gunshot, behind shooter
+Walther PPQ/X_39	gunshot, near distance
+Walther PPQ/X_40	gunshot, behind shooter
+Walther PPQ/X_41	gunshot, near distance
+Walther PPQ/X_42	gunshot, behind shooter, silenced
+Walther PPQ/X_43	gunshot, near distance, silenced
+Walther PPQ/X_44	gunshot, behind shooter, silenced
+Walther PPQ/X_45	gunshot, near distance, silenced
+Walther PPQ/X_46	gunshot, behind shooter, silenced, wet, oiled
+Walther PPQ/X_47	gunshot, near distance, silenced, wet, oiled

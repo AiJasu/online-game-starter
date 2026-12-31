@@ -1,0 +1,141 @@
+# what	source	seconds	title	maker	remark. All CC0. Nobody has listened to all of them: look at the picture, and let him judge what matters
+# Titles and makers are taken from the FSD50K collection by E. Fonseca and others, CC BY 4.0, zenodo.org/records/4060432
+steps stone or concrete boots	dev/273116	26	paving_17c_boots_run.wav	sturmankin	Matched boots set, many even steps, clean, 63 takes
+steps stone or concrete trekking boots	dev/273117	26	paving_18c_trekkingboots_run.wav	sturmankin	Second matched set, many even steps, clean, 58 takes
+steps wood floor boots	dev/273399	19	wood_17c_boots_run.wav	sturmankin	Matched boots set, clear separate steps, 48 takes
+steps wood floor trekking boots	dev/273409	20	wood_18c_trekkingboots_run.wav	sturmankin	Second matched set, more background noise than boots, 47 takes
+steps soil or dirt boots	dev/278930	25	soil_17c_boots_run.wav	sturmankin	Matched boots set, steps close together, 46 takes
+steps soil or dirt trekking boots	dev/278931	28	soil_18c_trekkingboots_run.wav	sturmankin	Second matched set, many steps, 67 takes
+steps smooth floor (lino, extra) boots	dev/272556	23	lino_17c_boots_run.wav	sturmankin	Extra floor in the boots set, 56 takes
+steps smooth floor (lino, extra) trekking boots	dev/272557	20	lino_18c_trekkingboots_run.wav	sturmankin	Extra floor in the trekking set, 44 takes
+steps gravel	dev/398778	9	footsteps - gravel 01.wav	Anthousai	Close microphone, separate steps, fairly quiet noise, 14 takes
+steps gravel	dev/401346	10	SFX_Steps_Gravel_Run.wav	GiocoSound	Studio foley, even running steps, 23 takes
+steps metal	dev/50724	6	Footsteps Metallic Muffled Louder.wav	RutgerMuller	Muffled, ringing steps overlap; cut with care, 7 takes
+steps grass or leaves	dev/421791	8	Walking through leaves	markbolden	Separate crunchy leaf steps, some background, 8 takes
+steps grass or leaves	eval/264470	24	Footsteps Undergrowth 01	aglinder	Leaves and twigs, many short takes, quiet background
+steps snow	eval/231852	6	Walk Snow	alegemaate	Separate steps, loud and crisp, 11 takes
+steps snow	dev/382275	10	Footsteps in snow.wav	XiiiSamples	Separate steps, dull, second choice, 12 takes
+steps water puddle	dev/249911	10	footsteps in a water puddle	hintringer	Real puddle splash then wet steps, 8 takes
+steps water puddle	dev/173596	9	Running	WarcakeStudios	Wet stones, not deep puddle; many takes
+steps carpet or soft sneakers	dev/271925	25	carpet_11a_sneakers_walk.wav	sturmankin	Matches boots uploader; noticeable hiss, 43 takes
+steps carpet or soft	dev/205749	9	footsteps staircase carpet	Yuval	Carpeted stairs, silent background, named microphones, 10 takes
+hit metal	dev/392070	9	METAL SFX & FOLEY, light metal tap with reverb (empty canist	Alexbuk	Light canister taps, many clean takes
+hit metal	dev/369086	1.2	VSH-42-knuckle-thump-metal pipe-med.wav	newagesoup	Knuckle on metal pipe, deep, clean
+hit wood	dev/256512	10	Knock on the door 2	HunteR4708	Door knocks, many takes, very clean
+hit wood	dev/103998	2	Wood_Knocks.aif	RutgerMuller	Named microphone, five sharp knocks, 5 takes
+hit stone	eval/369981	27	Stone dropping to ground_northern87	northern87	Stone dropped to ground, very clean takes
+hit plastic	dev/217389	0.3	Tapping Plastic.wav	18hiltc	Short plastic tap, single take
+hit plastic	dev/369106	1.3	VSH-49-plastic-crack-bright-slam-med.wav	newagesoup	Hard plastic slam by hand, bright
+hit glass breaking	eval/343756	17	Glass_Smash.wav	Brokenphono	Six separate bottle smashes, clean, 6 takes
+hit glass breaking	eval/376462	7	breaking_glass.wav	Mystikuum	Beer bottle on concrete, studio, three takes
+hit body thud	dev/346692	1.4	Body fall_04.wav	Adam_N	Falling body thump, clean, quiet around
+hit body thud	dev/187136	1.0	BodyFall.wav	000600	Object fall thump, two hits
+hit sword or knife draw	eval/394338	1.8	Drawing a sword	Denys	Blade draw made with knives, clean
+hit sword or knife clash	dev/326795	1.2	Sword_Clash (46).wav	JohnBuhr	Really kitchen spatulas, iPod recording, bright metallic ring
+hit debris falling	dev/321143	5	Concrete and Glass breaking in dumpster	rodincoil	Concrete and glass crash into dumpster
+door wooden open	eval/352439	4	Wooden Door, Open, Soft Close, Hard Close	Kinoton	Open, soft close, hard close; named microphones, 4 takes
+door wooden open	dev/237403	8	House Door Open Close Interior	squareal	Interior door open and close; some room noise, 5 takes
+door wooden close	dev/324504	3	Door int close.wav	Adam_N	Flat front door closing, clean
+door wooden close	dev/324508	4	Door open close int flat hard 2.wav	Adam_N	Same door closed hard
+door metal slam	dev/48980	1.2	Metal Door Slam_SoundSmith.wav	Lunardrive	Heavy industrial slam, long tail
+door metal slam	dev/369924	8	Metal Doors Close.wav	mephisto_egmont	Several metal door closes, usable takes
+door creak	dev/398746	9	creak - front door 03.wav	Anthousai	Long slow hinge creak, very clear
+door creak	dev/216881	4	opening squeaky wooden door.wav	CastIronCarousel	Squeaky door opening, studio recording
+door lock and key	dev/232918	9	Key In Door.mp3	bmusic92	Key into lock, unlocking, busy detail, 11 takes
+door lock and key	dev/181160	7	opening_door_using_keys.wav	l4red0	Keys and lock, separate clicks, 9 takes
+door drawer	dev/364105	4	Wooden_Drawer_open_close_2 (of 2)	Rudmer_Rotteveel	Wooden desk drawer open and close, clean
+door drawer	dev/383157	6	Wooden drawer in old kitchen cabinet opening and closing	Davor	Old kitchen drawer open and close
+item cloth or bag	dev/280205	10	flapping cloth.wav	memuse	Clothing flapped, one continuous rustle
+item cloth or bag	dev/332538	5	Unzip, dig through bag, zip	jeffdutton10	Unzip, rummage in bag, zip, 6 takes
+item zipper	dev/51174	0.6	Zipper Unzip 1 (Fast).wav	RutgerMuller	One fast unzip, clean
+item zipper	dev/79205	4	northfacejacketzipper.wav	labailey	Jacket zipper up and down
+item paper	dev/137256	20	Paper tear.wav	xenognosis	Many paper tears, close microphone, 26 takes
+item paper	dev/382654	17	Paper Fluttering.wav	bbrocer	Pages flipped and shaken, irregular, 17 takes
+item coins	dev/187143	16	coins from oak table into wooden box.wav	jankisjes	Coins into wooden box, many takes
+item coins	dev/187144	7	coins from hand to table.wav	jankisjes	Coins from hand onto table, 3 takes
+item bottle	dev/434143	13	Cork pop.wav	mfearnley	Cork pops, several clean takes
+item bottle	eval/246059	24	opening a bottle of soda water.wav	blukotek	Soda water bottle opening, quiet handling
+item food or drink	dev/320139	3	Drink Sip and Swallow	OwlStorm	Coffee sip and swallow, clean
+item food or drink	dev/181271	7	Eating a Carrot	iamshort	Carrot bites, many takes
+item tape or bandage tape	eval/178495	6	Masking Tape Roll.wav	forestclay	Masking tape pulled and torn, 10 takes
+item tape or bandage velcro	eval/352444	8	Small Velcro, 4x Rips, Fast, Slow	Kinoton	Four velcro rips, silent background, 4 takes
+item small switch	dev/337230	22	vivitar 2800d flash - moving parts.wav	Anthousai	Camera flash switches, very quiet; raise volume, 13 takes
+item small switch	eval/366897	18	Flashlight clicking.wav	Marissrar	Flashlight button clicks, silent background, many takes
+item button click	dev/317851	10	Mobile Phone Button Click iPhone	benniknop	Phone button clicks, named microphone, many takes
+item button click	dev/202909	10	Flat Button Clicks	Phil25	Radio button presses, noise removed, 6 takes
+item camera or gadget	dev/170139	20	analog camera wind and shutter click #2	jgrzinich	Four old cameras, wind and shutter, 4 takes
+item camera or gadget	eval/249321	2	canon 40D camera shutter.wav	blukotek	Four camera shutters, named microphone, 4 takes
+machine small motor or servo	dev/116608	26	MrM_OldAutoFocus_Nikon2020.wav	mrmccormack	Old camera autofocus, clunky servo-like bursts, 14 takes
+machine small motor or servo toothbrush	dev/167874	15	Electric Toothbrush	gmarchisio	Electric toothbrush buzz, some noise
+machine printer	dev/182893	6	printer 2 - 16.1.11.wav	toiletrolltube	Home printer printing, steady rhythm
+machine printer	eval/212038	23	office printer.wav	monotraum	Office printer whine and clunks
+machine drill	dev/127538	16	Drill.wav	romulofs	Drill runs with spin down, clean, 3 takes
+machine drill	dev/195063	14	Drill spinning in open air.flac	neuroxik	Drill in open air, several bursts, 3 takes
+machine generator or hum	dev/367175	19	generator small 01	DiscoveryME	Steady small generator, good loop
+machine generator or hum fridge	dev/434344	16	Buzzing old fridge	draftcraft	Old fridge buzz, very quiet file
+machine fan	dev/398820	17	fan 01.wav	Anthousai	Small fan close, steady, loopable
+machine fan	eval/395734	13	Extractor Fan.wav	PapercutterJohn	Extractor fan, switch on and off
+machine electric spark	dev/396240	4	Welding_Electric Sparks.wav	weaveofkev	Arc welder crackle, named microphones, 4 takes
+machine engine idle	dev/222804	4	engine-idle.wav	gthall	Small engine idling steadily
+machine engine idle	dev/340670	3	ATV_Engine_Idle.wav	mickyman5000	Four-wheeler idle, steady
+machine car passing	dev/39120	20	CAR PASS, Volkswagen Golf,  Medium speed, left to right, on	Uganda	One car by on gravelly road, clean
+machine car passing	dev/3179	14	PassingCar01.wav	Pingel	Single pass, faint birds behind
+machine helicopter	dev/181071	22	helicopter1.wav	dwareing	Hovering close overhead, steady
+machine helicopter	eval/322179	10	NH90_flyby.aif	ikbenraar	Military helicopter flyby, clean fade
+machine alarm or siren police	dev/159753	17	MISC_Police_Siren_Wailer_Static_001.wav	conleec	Stationary wail, very clean
+machine beep	eval/389214	11	Microwave Beeps	joe_anderson22	Microwave beeps, silent background, 5 takes
+machine beep	dev/414366	19	Metal Detector Beeping	Amazing_Brick_Movies	Metal detector beeps, some hum, 22 takes
+nature wind	dev/180328	9	Soft Wind Blowing.mp3	Aeonemi	Soft steady field wind, no knocks
+nature wind	dev/336652	10	Wind blowing through leaves	chrillz3r	Wind through dry leaves, low rumble
+nature rain light	eval/119500	15	Gentle Rain on Concrete.wav	ingudios	Close gentle drops on concrete
+nature rain light	dev/167034	26	Light Rain	soundrecorder7	Even light rain, nothing else described
+nature rain heavy	dev/380153	27	Heavy rain.wav	BonnyOrbit	Steady downpour by open window
+nature rain heavy	eval/382582	10	Heavy rain close up	macdaddyno1	Very close dense heavy rain
+nature thunder	dev/38248	18	thunder5.wav	nednednerb	Crack then long rolling thunder, some background noise
+nature thunder	dev/37299	23	Thunder.wav	Xythe	Single bolt with long rumble
+nature fire	dev/418274	18	Fire_Wood_Crackle_Dry.WAV	29chaza	Open wood fire, dry crackles
+nature fire	dev/150864	22	Burning_wood_3.flac	Zbylut	Stove fire, sparse sharp pops
+nature stream or river	dev/330667	17	creek-3.wav	drlids	Steady creek, loopable
+nature stream or river	dev/258005	15	Mountain River	DallasBass	Full mountain river, very steady
+nature sea	dev/77467	26	Sea-waves medium 01-090714.wav	ra_gun	Calm-day waves, Tascam recorder
+nature sea	dev/333923	24	Cley_beach_waves_160124_0096S12.wav	norfolksoundman9	Separate small waves on shingle beach
+nature crickets or night	dev/275640	4	night ambience	Sevin7	Night crickets and low wind, loops
+nature crickets or night single cricket	dev/134772	23	CricketFallEveningNov2011.wav	kvgarlic	One cricket, clear chirps, named microphone, 32 takes
+nature dog bark	dev/163459	2.0	LBS_FX DOG Small Alert Bark001.wav	LittleBigSounds	Two small dog barks, clean
+nature dog bark	dev/364662	28	Dog Bark.wav	TOC1	Three dogs, many barks, later ones farther, 24 takes
+nature crow	dev/266424	6	bird in the Hague at dawn 9 - crow.wav	EduFigg	Three caws, shotgun microphone, city dawn
+nature crow raven	dev/67356	7	Raven 2.mp3	Bidone	Raven calls, quiet file, some noise, 5 takes
+nature animal growl	dev/395921	7	Very angry dog	locontrario23	Strong dog growls, phone recording, noise reduced, 3 takes
+nature animal growl	dev/13789	1.8	growl.wav	wingz	One long poodle growl, clean
+people breathing	dev/268869	8	Male breathing	Iwiploppenisse	Calm male breathing, even cycle
+people breathing panting	dev/317478	7	Breathless Panting_2	Drkvixn91	Acted panting, voice edited deeper, clean cycles, 9 takes
+people cough	dev/51136	5	Coughing Young Man (me).wav	RutgerMuller	Several real coughs, named microphone, 5 takes
+people cough	dev/155904	7	Cough2.wav	tiptoe84	Five coughs, clean gaps, 5 takes
+people crowd far away	dev/360702	11	Large_crowd_far_away_stereo.wav	eguobyte	Thousand people far off, no words
+people scream or pain scream	dev/208893	7	Scream, female x2	peridactyloptrix	Two acted screams, silent background
+people scream or pain pain grunt	dev/256603	8	Male Grunts	Kodack	Three acted hurt grunts, 3 takes
+shot shotgun close	dev/156904	1.5	SPAS-12	duesto	Dense full blast, body of the shotgun recipe
+explosion deep distant	eval/414515	5	Big Firecracker	Kinoton	Big firecracker, deep, long tail
+explosion sharp	dev/336005	1.0	Sharp Explosion 2 (of 5)	Rudmer_Rotteveel	Firework blast, sharp, clean tail
+explosion small close	dev/271979	1.4	Small Explosion	Polytest	Small firecracker blast with debris crackle
+fireworks or bang far away	dev/169172	11	firework.flac	dwareing	Bang with echo, dummy-head microphone, 3 takes
+fireworks or bang far away	dev/178263	4	111028_01 fireworks (5).wav	toiletrolltube	Heard from window, rolling echo
+room cave or hall cave drips	dev/392668	20	Ambience INT water drip dropping cave grotto spooky (quinta	corkob	Dripping grotto ambience
+room cave or hall stairwell	dev/372901	9	Reverberant Door Slamming	FairhavenCollection	Door slams with long stairwell echo
+metal thud	dev/164219	0.7	Thud_metallic_2.wav	Adam_N	short heavy metal thud
+metal slide	dev/182324	2	close1.wav	simplen00b	metal sliding, for doors
+explosion grenade	dev/67474	1.5	m67_fragmentation_grenade_explosion_4.flac	qubodup	real blast, main layer
+explosion grenade	dev/67470	1.2	m67_fragmentation_grenade_explosion_2.flac	qubodup	real blast, second layer
+explosion grenade	dev/67473	0.6	m67_fragmentation_grenade_explosion_3_no_echo.flac	qubodup	real blast, third take
+hit debris falling rubble	dev/132929	8	Explosion and Rubble/Debris	CkSned	rubble sliding down
+hit stone hammer	dev/389692	6	Tiny Hammer on Stone.wav	meggiepie	hammer on stone, many takes
+machine printer robot	dev/271069	16	Printer.aiff	kwahmah_02	motor strokes, for robots
+machine printer robot	eval/161214	29	DTG Garment printer performing head clean 2.wav	lolamadeus	odd motor noises, for robots
+item cloth or bag	dev/60381	13	clothes into rucksack and zip up 002.WAV	uwesoundboiz	clothes into a rucksack, then the zip
+item cloth or bag	dev/123012	15	plasticbag.wav	j1987	plastic bag grabbed and put down, many takes
+item cloth or bag	dev/391355	11	Zipper	VithorMoraes	backpack zipper, very clean, many takes
+nature wind ruin	dev/69509	10	ruin wind.wav	Zixem	wind around a ruin
+nature wind whistling	dev/45642	11	whislingwind.WAV	stomachache	whistling wind
+machine drill motor robot	dev/262213	14	Electric Drill	stomachache	short motor bursts with run-out, for robot joints
+machine drill motor robot	eval/199929	11	Drill	thedapperdan	close drill, clean run-up and run-out
+machine ratchet	eval/376195	17	toy ratchet.wav	monotraum	small toy ratchet, very clean

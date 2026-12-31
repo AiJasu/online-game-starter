@@ -1,0 +1,77 @@
+GODOT 4 (GDScript; C# only where it differs). Suggestions, not rules. Checked 2026-12-26 against docs, source, issues. No Godot binary was run.
+GODOT = full path to the ..._console.exe; P = project folder. [sure] = official docs or source says so; [likely] = one report or read off the source.
+VERSION
+- 4.8 came out 10 Dec 2026, 4.7.2 on 18 Aug 2026. Run GODOT --version once, note it, and use docs and class files for that version. [sure] [https://godotengine.org/download/archive/]
+READ
+- Project source is text: project.godot, *.gd, *.cs, *.tscn (scenes), *.tres (resources), *.gdshader, export_presets.cfg. addons/ is add-on code, mostly needed only for add-on tasks. [sure] [https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html]
+- A .tscn or .tres can be long: search for [node name=, [ext_resource, [connection or the node name first. [sure] [https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html]
+- Properties equal to their default are not written to scene files, so a missing property is normal. [sure] [https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html]
+LEAVE
+- .godot/ is generated cache: not worth reading or editing, and it stays out of Git. .godot/imported/ is rebuilt if deleted. [sure] [https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html]
+- .godot/export_credentials.cfg holds export passwords and encryption keys that are not rebuilt: save it before deleting .godot/. [sure] [https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html]
+- Git ignore: .godot/ and *.translation (docs). GitHub's template adds export_credentials.cfg, *.tmp, ~*.dll, *.exe (optionally *.pck); C#: .mono/, data_*/, mono_crash.*.json. [sure] [https://raw.githubusercontent.com/github/gitignore/main/Godot.gitignore]
+- user:// (%APPDATA%\Godot\app_userdata\<project name>\ by default) holds the game's saves and settings as well as logs: deleting it to "reset" loses them. [sure] [https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html]
+KEEP IN GIT
+- Every <asset>.import file (icon.png.import): it holds the import settings. *.import does not belong in .gitignore (the .import/ line in GitHub's template is an old Godot folder). [sure] [https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html]
+- Every *.uid file (4.4+, scripts and shaders). Move or delete it together with its script; without it a fresh clone falls back to paths with warnings, or can pick the wrong file. [sure] [https://godotengine.org/article/uid-changes-coming-to-godot-4-4/]
+- export_presets.cfg is safe to commit (4.1+). [sure] [https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html]
+- Creating a project with the Git option writes .gitignore and .gitattributes (LF line endings); both are worth keeping. [sure] [https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html]
+BINARY
+- .scn and .res are binary, like images, audio, models and .pck: don't open them. Prefer saving as .tscn/.tres. [sure] [https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html]
+- To see inside one, run a small script: load() it, then PackedScene.get_state() for node names and types, or ResourceSaver.save(res, "res://tmp.tres") for a text copy. [likely] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/doc/classes/SceneState.xml]
+LOGS
+- Game runs log to %APPDATA%\Godot\app_userdata\<project name>\logs\godot.log; with a custom user dir, %APPDATA%\<name>\logs\godot.log. [sure] [https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html]
+- A Steam copy of Godot keeps its data in editor_data\ beside the Godot exe, so look there for runs made with it (exported games still use %APPDATA%). [likely] [https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html]
+- Each run starts a new godot.log; older ones get a date in the name; 5 are kept. [sure] [https://docs.godotengine.org/en/stable/tutorials/scripting/logging.html]
+- So check and test runs push his play-session log out. Read his log first, and give every check --log-file <abs path>, which leaves godot.log alone. [likely] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/main/main.cpp]
+- The editor (including --import and export) writes no log file unless given --log-file <path>; or capture its console output. [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/main/main.cpp]
+- Search for SCRIPT ERROR, ERROR:, WARNING:, SHADER ERROR, Parse Error, Compile Error. The next line reads "at: ... (res://file.gd:12)". A "Failed to load script" line follows the real error. [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/core/io/logger.cpp]
+- A crash backtrace goes to stderr and the same log: search "Program crashed". In official builds the native part says little; read the GDScript backtrace. [sure] [https://docs.godotengine.org/en/stable/tutorials/scripting/logging.html]
+- In a release export, print() lines reach the log only at exit or crash, and script backtraces are off: test with a debug export. [sure] [https://docs.godotengine.org/en/stable/tutorials/scripting/logging.html]
+CHECK
+- One script: GODOT --headless --path P --check-only --script res://file.gd --log-file <abs>. Exit 0 = parses, 1 = not. One file per call; warnings pass unless set to Error. [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/main/main.cpp]
+- It falsely reports "Identifier not found" for autoload names: if the name is listed under [autoload] in project.godot, leave the code alone. [sure] [https://github.com/godotengine/godot/issues/78587]
+- To check everything with autoloads live: a small check scene that load()s every .gd and then quits, run as GODOT --headless --path P res://tools/check.tscn; judge by SCRIPT ERROR in the output. [likely] [https://forum.godotengine.org/t/145990]
+- After a fresh clone, or new assets or class_name scripts: GODOT --headless --path P --import first, or checks fail falsely. [likely] [https://forum.godotengine.org/t/145990]
+- --import is not a code check: measured exit 0 with no output on a hard syntax error (4.5 to 4.7.2). [likely] [https://forum.godotengine.org/t/145990]
+- Smoke run: GODOT --headless --path P --fixed-fps 60 --quit-after 300 --log-file <abs> (about 5 s of game time). [likely] [https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html]
+- Exit 0 from a run proves little: a scene whose script does not parse still runs. Require no SCRIPT ERROR and an expected startup line (an empty log = fail). [likely] [https://forum.godotengine.org/t/145990]
+- Shorter output: --no-header drops the version banner; --quiet hides normal prints but keeps errors (not when you need the startup line). [sure] [https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html]
+- A tool run with --script (extends SceneTree) must call quit(code); a runtime error before that line can leave it running: add --quit-after N. [likely] [https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html]
+- Avoid -d/--debug unattended: an error stops at a "debug>" prompt (with stdin closed, 4.8.0 can crash on a parse error; fix due in 4.8.1). [sure] [https://github.com/godotengine/godot/pull/126316]
+- Tests: no built-in game test runner; GUT add-on: GODOT --headless --path P -s res://addons/gut/gut_cmdln.gd -gtest=res://test/unit/x.gd -gexit -glog=1. 0 = pass, 1 = fail; no -gexit, no quit. [sure] [https://gut.readthedocs.io/en/latest/Command-Line.html]
+- GUT on 4.5/4.6 was measured printing "All tests passed!" while some scripts failed to load: scan for SCRIPT ERROR too, and match GUT's version to Godot's. [likely] [https://forum.godotengine.org/t/145990]
+- Build: GODOT --headless --path P --export-release "Windows Desktop" <out>\game.exe. Needs export templates, a preset of that name, an existing folder; relative paths start at P. [sure] [https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html]
+- Export can exit 0 and produce a build despite script parse errors (issue open): check scripts first and search the export output. [likely] [https://github.com/godotengine/godot/issues/122169]
+- Dedicated server: run with --headless (automatic only if the export preset has dedicated_server). [sure] [https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_dedicated_servers.html]
+- Multiplayer: give server and client separate --log-file paths and read both; RPC errors can show on one side only while both exit 0. [likely] [https://forum.godotengine.org/t/145990]
+- C#: needs the .NET build of Godot plus the .NET SDK; compile check is dotnet build (--check-only is not it); commit .csproj and .sln, not .godot/mono; no web export. [sure] [https://docs.godotengine.org/en/stable/tutorials/scripting/c_sharp/c_sharp_basics.html]
+- C# build trouble: deleting .godot/mono and rebuilding can help. [sure] [https://docs.godotengine.org/en/stable/tutorials/scripting/c_sharp/c_sharp_basics.html]
+EDIT
+- .gd, .gdshader, project.godot and small .tscn/.tres changes can be made as text (Godot 4 is format=3; ignore load_steps). Big scene-tree work goes better in the editor. [likely] [https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html]
+- Keep existing uid= and id values. Node unique_id (4.6+) may be absent: leave it off a hand-added node rather than copying another's. [likely] [https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html]
+- ; comments in .tscn/.tres are dropped at the next editor save. [sure] [https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html]
+- Editor open: back in its window it asks "Files have been modified outside Godot" for scenes and project.godot. He should pick "Reload from disk"; "Ignore external changes" writes the old copy over the edit. [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/editor/editor_node.cpp]
+- Open scripts reload by themselves by default, unless they have unsaved changes (then it asks). [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/editor/script/script_editor_plugin.cpp]
+- Don't write .uid contents by hand; after adding a script outside the editor, run --import and see that its .uid appeared. [check on his PC] [https://godotengine.org/article/uid-changes-coming-to-godot-4-4/]
+- Change import settings in the editor's Import dock. [sure] [https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html]
+LONG JOBS
+- Slow ones: first import (and reimport after .godot/ is deleted) and export. No official durations: time them once on his PC. [check on his PC] [https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html]
+- Shader Baker (per export preset, off by default) makes export longer and the game's first start faster. [likely] [https://docs.godotengine.org/en/stable/tutorials/performance/pipeline_compilations.html]
+DOCUMENTATION
+- One class: https://raw.githubusercontent.com/godotengine/godot/4.8-stable/doc/classes/Node.xml (about 100 KB; use his version's tag), then search the method name. The HTML class page is about 1.6 MB. [sure] [https://docs.godotengine.org/en/4.8/classes/class_node.html]
+- Module classes live elsewhere: modules/<module>/doc_classes/ (e.g. gridmap/GridMap.xml, gdscript/@GDScript.xml). [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/modules/gridmap/doc_classes/GridMap.xml]
+- Offline signatures for the installed version: GODOT --doctool <empty folder outside P> writes XML (it replaces XML already there; descriptions are probably empty). [check on his PC] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/main/main.cpp]
+- Offline with descriptions: GODOT --headless --dump-extension-api-with-docs writes a big extension_api.json into the current folder; search it, don't read it. [check on his PC] [https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html]
+SEEING
+- --headless draws nothing, so no screenshots that way: use a real window. [likely] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/servers/rendering/dummy/storage/texture_storage.h]
+- GODOT --path P --write-movie <abs>\shot.png --fixed-fps 10 --quit-after 30 writes shot00000000.png, ... and shot.wav: open only the last PNG. [sure] [https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html]
+- Frame size follows project settings (default 1152x648). Docs say --resolution WxH can override it; the 4.8 source suggests frames are scaled back. [check on his PC] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/servers/movie_writer/movie_writer.cpp]
+- Own capture script: await RenderingServer.frame_post_draw, then get_viewport().get_texture().get_image(), resize(), save_png(). [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/doc/classes/Viewport.xml]
+LARGE FILES
+- Godot's docs give a Git LFS list (models, images, audio, fonts, .scn/.res). Optional for a small game, but easiest set up before the first commit of such files. [sure] [https://docs.godotengine.org/en/stable/tutorials/best_practices/version_control_systems.html]
+TRAPS
+- Use the ..._console.exe beside the editor exe: the plain exe may give the shell no output or exit code. [likely] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/platform/windows/console_wrapper_windows.cpp]
+- Unknown or misspelled flags are ignored silently: a typo in --check-only runs the script instead. [sure] [https://raw.githubusercontent.com/godotengine/godot/4.8-stable/main/main.cpp]
+- Screenshots, exports or dumps written inside P get picked up by Godot's importer: write them outside, or into a folder holding an empty .gdignore file. [sure] [https://docs.godotengine.org/en/stable/tutorials/best_practices/project_organization.html]
+- In this setup put an empty .gdignore into tools/ and build/ before the first import, or Godot imports the pictures in there. [sure] [https://docs.godotengine.org/en/stable/tutorials/best_practices/project_organization.html]

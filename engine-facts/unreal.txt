@@ -1,0 +1,73 @@
+UNREAL ENGINE 5.9, Windows, C++ and Blueprints - checked facts, 2026-12-26. Suggestions, not rules. No Unreal command was run.
+Addresses: EPIC = dev.epicgames.com/documentation/unreal-engine  PY = dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class  FORUM = forums.unrealengine.com/t
+READ
+- Usual starting set: <Name>.uproject, Config/Default*.ini, and in Source/<Module>/ the *.Build.cs, *.h, *.cpp that matter; Source/*.Target.cs for build targets. [sure] [EPIC/unreal-engine-directory-structure]
+- UnrealBuildTool builds from *.Build.cs and *.Target.cs, not from the .sln; do not read or edit project files to change the build. [sure] [EPIC/unreal-build-tool-in-unreal-engine]
+LEAVE
+- Intermediate/ (VS project files, temp build files, shaders) and Saved/ (autosaves, .ini, logs): Epic says both "can be deleted and rebuilt". [sure] [EPIC/unreal-engine-directory-structure]
+- Before deleting Saved/: autosaves, logs, local settings (and probably editor-run save games) go with it. [likely] [EPIC/unreal-engine-directory-structure]
+- Binaries/, DerivedDataCache/, Plugins/*/Binaries, Plugins/*/Intermediate: generated output, not worth reading or grepping. [sure] [raw.githubusercontent.com/github/gitignore/main/UnrealEngine.gitignore]
+- A plugin that came with binaries but no source cannot be rebuilt: keep its Binaries. [likely] [EPIC/unreal-engine-directory-structure]
+- Local derived data cache (since 5.4, Zen) is outside the project, usually C:\ProgramData\Epic\Zen\Data (one Epic paragraph says AppSettingsDir/Zen/Data). [check on his PC] [EPIC/using-derived-data-cache-in-unreal-engine]
+- The cache can be moved: setx UE-LocalDataCachePath D:\DDC. Losing it means rebuilding shaders and asset data. [sure] [EPIC/using-derived-data-cache-in-unreal-engine]
+KEEP IN GIT
+- Commit: .uproject, Config/Default*.ini, Source/, Content/, Plugins/ (without their build output). [likely] [EPIC/unreal-engine-directory-structure]
+- GitHub template trap (tested with git check-ignore): *.obj (also 3D models), *.lib, *.dll, *.exe are ignored everywhere, so are binary-only plugin DLLs. [sure] [raw.githubusercontent.com/github/gitignore/main/UnrealEngine.gitignore]
+- Also ignored: Build/ except *.ico one level down and PakBlacklist*.txt; SourceArt png/tga; *_BuiltData.uasset. Look with: git status --ignored; re-include with ! lines. [sure] [same template]
+- Content/__ExternalActors__ and __ExternalObjects__ are real level data (one encoded file per actor, default with World Partition): commit with the map, never clean up. [sure] [EPIC/one-file-per-actor-in-unreal-engine ; FORUM/external-actors-external-files-are-we-suppose-to-check-them-in/615711]
+BINARY
+- .uasset and .umap are binary: not readable or mergeable as text. [sure] [EPIC/using-perforce-as-source-control-for-unreal-engine]
+- Read a Blueprint with editor Python, unreal.BlueprintEditorLibrary: list_member_variable_names, list_functions, list_events, list_graph_names, list_graphs, get_node_title, list_all_pins. Print only what is asked. [sure] [PY/BlueprintEditorLibrary?application_version=5.9]
+- unreal.Exporter.run_asset_export_task(AssetExportTask) writes an asset to a file; how useful the text is for a Blueprint is untested, and it may be large. [check on his PC] [PY/Exporter?application_version=5.9]
+- Selecting Blueprint nodes and Ctrl+C is said to give plain text he can paste. [check on his PC] [no source opened]
+LOGS
+- Editor and command line runs: <Project>\Saved\Logs\<Project>.log (Epic's page says only Saved/Logs). [likely] [EPIC/logging-in-unreal-engine]
+- Crashes: <Project>\Saved\Crashes; on a player's PC %LOCALAPPDATA%\<Project>\Saved\Crashes. [sure] [EPIC/crash-reporting-in-unreal-engine]
+- Packaged game logs: expected in %LOCALAPPDATA%\<Project>\Saved\Logs; Shipping builds log only if bUseLoggingInShipping is on in Target.cs. [likely] [EPIC/unreal-engine-build-tool-target-reference]
+- C++ build log (Launcher engine): %LOCALAPPDATA%\UnrealBuildTool\Log.txt (seen in a 5.1 log). [likely] [FORUM/new-project-cant-be-compiled-cant-even-get-started/744247]
+- Packaging logs: %APPDATA%\Unreal Engine\AutomationTool\Logs\C+Program+Files+Epic+Games+UE_5.9\ (old community guide). [likely] [github.com/botman99/ue4-unreal-automation-tool]
+- Flags: -stdout, -abslog=<full path>, -log=<name>, -forcelogflush, -LogCmds="all Warning" (lower levels may also hide test lines). [sure] [EPIC/unreal-engine-command-line-arguments-reference ; EPIC/logging-in-unreal-engine]
+- Short output: redirect to a file, search ": Error:", "Fatal error", "error C", "error LNK", show a few lines around the first hit. [likely] [EPIC/logging-in-unreal-engine]
+CHECK
+- Compile C++ (editor closed): & "C:\Program Files\Epic Games\UE_5.9\Engine\Build\BatchFiles\Build.bat" <Project>Editor Win64 Development -Project="C:\path\<Project>.uproject" -WaitMutex > build.txt 2>&1 ; nonzero exit = failure. PowerShell syntax; engine path: check on his PC. [likely] [FORUM/cannot-build-while-running-project-in-5-4-2/1927960]
+- One Blueprint: unreal.BlueprintEditorLibrary.compile_blueprint(bp) returns True when it compiled with no errors. [sure] [PY/BlueprintEditorLibrary?application_version=5.9]
+- All Blueprints: UnrealEditor-Cmd.exe "<proj>.uproject" -run=CompileAllBlueprints -unattended -nullrhi ; read the summary and Error lines, exit code meaning is undocumented. [check on his PC] [FORUM/problems-running-compileallblueprints-commandlet/1959499]
+- That commandlet skips level Blueprints (Epic: Won't Fix), and a faulty plugin can crash it. [likely] [issues.unrealengine.com/issue/UE-234741 ; same forum thread]
+- Tests: UnrealEditor-Cmd.exe "<proj>.uproject" -ExecCmds="Automation RunTest <name>;Quit" -unattended -nullrhi -nosplash -stdout -ReportExportPath="C:\tmp\report" -abslog="C:\tmp\tests.log" [sure] [EPIC/run-automation-tests-in-unreal-engine]
+- Several tests: TestA+TestB or Group:<name>. One Run command per launch; -testexit is legacy, use ;Quit. [sure] [EPIC/run-automation-tests-in-unreal-engine ; issues.unrealengine.com/issue/UE-170942]
+- Result: log line "**** TEST COMPLETE. EXIT CODE: n ****" (0 = no failures), "Test Completed. Result=..." lines, and index.json in the report folder. [sure] [EPIC/review-test-results-in-unreal-engine]
+- Do not rely on the process exit code alone, and check that more than 0 tests ran. [likely] [github.com/ibbles/LearningUnrealEngine "Unit tests source notes" (old, community)]
+- Smoke run: UnrealEditor-Cmd.exe "<proj>.uproject" /Game/Maps/<Map> -game -nullrhi -unattended -nosplash -nosound -stdout -seconds=20 -abslog="C:\tmp\smoke.log" ; then search the log. -seconds quits the program. [check on his PC] [EPIC/unreal-engine-command-line-arguments-reference]
+EDIT
+- Text-editable: Source/ .h .cpp .Build.cs .Target.cs, Config/Default*.ini, .uproject (JSON), .py. Assets and maps change only through the editor (by hand, Python or MCP). [sure] [EPIC/using-perforce-as-source-control-for-unreal-engine]
+- Ini: project Default*.ini override engine Base*.ini. Array prefixes matter: +Key= add if missing, -Key= remove, !Key= empty, .Key= add even if duplicate. [sure] [EPIC/configuration-files-in-unreal-engine]
+- Restarting the editor after a hand edit of an ini is the safe assumption. [check on his PC] [no source opened]
+- Move or rename assets in the editor, not the shell: the editor leaves a redirector. Clean up with right-click > Fixup, or UnrealEditor.exe <proj> -run=ResavePackages -fixupredirects -projectonly -unattended [sure] [EPIC/asset-redirectors-in-unreal-engine]
+- Script, fast, no window: UnrealEditor-Cmd.exe "<proj>.uproject" -run=pythonscript -script="C:/x/s.py" ; loads no level, call unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).load_level("/Game/...") [sure] [EPIC/scripting-the-unreal-editor-using-python]
+- Full editor variant: -ExecutePythonScript="C:/x/s.py" (also needs Editor Scripting Utilities). Both need Python Editor Script Plugin enabled per project; the editor then closes. [sure] [EPIC/scripting-the-unreal-editor-using-python]
+- Do not start scripts with -ExecCmds="py ..." (can run before the editor is ready). load_level fails by default if there are unsaved changes. [sure] [EPIC/scripting-the-unreal-editor-using-python]
+- End each script with its own success line (e.g. SCRIPT_OK) and treat a missing line or "LogPython: Error" as failure; exit code on a Python error is undocumented. [check on his PC] [EPIC/logging-in-unreal-engine]
+LONG JOBS
+- Package (background): & "<UE>\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="C:\path\<P>.uproject" -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive -archivedirectory="C:\Builds" > uat.txt 2>&1 [likely] [EPIC/build-operations-cooking-packaging-deploying-and-running-projects-in-unreal-engine ; github.com/botman99/ue4-unreal-automation-tool]
+- Success ends "AutomationTool exiting with ExitCode=0 (Success)". Shorter repeats: -iterativecooking (or -iterate); -skipcook only if cooked data is current. [likely] [github.com/botman99/ue4-unreal-automation-tool]
+- First open and new materials build shaders and cache: slow is not hung. Cache can be pre-filled: UnrealEditor.exe <proj> -run=DerivedDataCache -fill [sure] [EPIC/using-derived-data-cache-in-unreal-engine]
+DOCUMENTATION
+- Python API pages are static HTML, readable with curl; BlueprintEditorLibrary is about 260 KB, so search for one method. [sure] [PY/BlueprintEditorLibrary?application_version=5.9]
+- Offline: Editor Preferences > Plugins > Python > Developer Mode, restart; stub in <Project>\Intermediate\PythonStub (unreal.py), redone each start. Search it, never read it whole. [sure] [EPIC/setting-up-autocomplete-for-unreal-editor-python-scripting]
+- C++: search the installed headers for one name, in the needed module only: <UE>\Engine\Source\Runtime\<Module>\Public (also Engine\Plugins). [likely] [EPIC/unreal-engine-directory-structure]
+- Guide pages: add ?application_version=5.9. If a fetch returns only a title, try dev.epicgames.com/community/api/documentation/document.json?path=en-us/unreal-engine/<slug> (undocumented). [sure] [that address, fetched]
+SEEING
+- Console: Shot, or HighResShot 640x360 (filename= option); saved in <Project>\Saved\Screenshots\Windows (editor may use WindowsEditor). [sure] [EPIC/taking-screenshots-in-unreal-engine]
+- From a command line: -game -RenderOffScreen -ResX=640 -ResY=360 -ExecCmds="HighResShot 640x360" -seconds=30; may fire before the scene loads. -nullrhi renders nothing. [check on his PC] [EPIC/unreal-engine-command-line-arguments-reference]
+- Unreal MCP can return images; with "Dump Media To Disk" on they are also written to Saved/ModelContextProtocol/. [sure] [EPIC/unreal-mcp-in-unreal-editor]
+LARGE FILES
+- Git LFS for .uasset .umap and source media: git lfs track "*.uasset" (etc.), commit .gitattributes, ideally before the first content commit. [likely] [docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage]
+- GitHub blocks files over 100 MiB; Free plan includes 10 GiB LFS storage and 10 GiB bandwidth a month; every changed version is stored again in full. [sure] [docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github ; docs.github.com/en/billing/concepts/product-billing/git-lfs]
+TRAPS
+- An outside build can fail while the open editor's Live Coding is active: close the editor, or use Ctrl+Alt+F11 for small .cpp changes. [likely] [EPIC/using-live-coding-to-recompile-unreal-engine-applications-at-runtime ; FORUM/cannot-build-while-running-project-in-5-4-2/1927960]
+- New UPROPERTY/UFUNCTION/UCLASS: closing the editor and building is the steadier path. Defaults set in .cpp constructors do not reach existing objects under Live Coding. [likely] [EPIC/using-live-coding-to-recompile-unreal-engine-applications-at-runtime]
+- Toolchain for 5.9: Visual Studio 2026 recommended, minimum 2022 17.14, Windows SDK 10.0.22621.0 or newer; editor Python is 3.13. [sure] [EPIC/unreal-engine-5-9-release-notes]
+- Unreal MCP (Experimental): enable Unreal MCP and All Toolsets, Editor Preferences > Agentic Workflows > Model Context Protocol > Generate Client Config (.mcp.json in project root), start the editor first, open the session in that folder. [sure] [EPIC/unreal-mcp-in-unreal-editor]
+- MCP has no authentication, keep it on this PC. Claude Code gives up on a call after about 120 s: split long work, and check what happened before repeating. [sure] [EPIC/unreal-mcp-in-unreal-editor]
+- Git Bash rewrites arguments starting with / (like /Game/Maps/X) into Windows paths: use PowerShell, or MSYS_NO_PATHCONV=1 for that command. [sure] [github.com/git-for-windows/build-extra/blob/main/ReleaseNotes.md]
+- Suggestion: three small project scripts (build, smoke run, tests) that log to a file and print only exit code, first errors and test counts. [likely] [built on the flags above]

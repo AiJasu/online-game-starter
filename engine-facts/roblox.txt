@@ -1,0 +1,78 @@
+ROBLOX STUDIO (Luau) WITH GIT - facts for the guide, checked 2026-12-26. Suggestions, not rules.
+Tags: [sure] read in the source; [likely] inference or weaker source; [check on his PC]. Nothing was run.
+
+READ
+- Script Sync is built into Studio and fully released (June 2026): right-click folder > Script Sync > Sync with Directory, pick a folder inside the Git repo. [sure] [https://create.roblox.com/docs/scripting/sync.md ; https://devforum.roblox.com/t/full-release-studio-script-sync/4688454]
+- Script Sync names: x.luau Module, x.server.luau Server, x.client.luau Script with Client RunContext, x.local.luau LocalScript, x.legacy.luau, x.plugin.luau, folder = Folder, init.*.luau = script with children. [sure] [https://create.roblox.com/docs/scripting/sync.md]
+- Rojo (community, safety check first) uses other rules: by default *.client.lua(u) = LocalScript, *.server.lua(u) = legacy Script; *.local and *.legacy are not special (they become modules). [sure] [https://github.com/rojo-rbx/rojo/blob/master/src/snapshot_middleware/mod.rs ; https://github.com/rojo-rbx/rojo/blob/master/CHANGELOG.md]
+- So see which tool the project uses (default.project.json = Rojo) before creating or renaming a script file. [likely] [https://create.roblox.com/docs/projects/rojo.md]
+
+LEAVE (generated; keep out of Git, no need to open)
+- Rojo template ignores: the built /<name>.rbxlx, /*.rbxlx.lock, /*.rbxl.lock (Studio locks), sourcemap.json. github/gitignore has no Roblox file. [sure] [https://raw.githubusercontent.com/rojo-rbx/rojo/master/assets/project-templates/place/gitignore.txt]
+- Wally downloads libraries into Packages/ ("wally install" recreates it). Rojo builds may sit in build/. [likely] [https://create.roblox.com/docs/projects/external-tools.md ; https://create.roblox.com/docs/projects/rojo/fully-managed.md]
+- Script Sync docs describe no cache, sidecar or build folder, so it has nothing to clean in the project. [likely] [https://create.roblox.com/docs/scripting/sync.md]
+
+KEEP IN GIT, AND WHAT GIT DOES NOT HOLD
+- With Script Sync only Script, LocalScript, ModuleScript and Folder reach disk. Models, parts, terrain, UI, attributes, tags are NOT in Git: a clone cannot rebuild the game. [sure] [https://create.roblox.com/docs/projects/file-based-workflows.md ; https://create.roblox.com/docs/scripting/sync.md]
+- Those live in the place: save to Roblox (Version History; File > Save to Roblox with Notes) and now and then export a copy (File > Download a Copy / Save to File). [sure] [https://create.roblox.com/docs/projects/version-history.md ; https://create.roblox.com/docs/projects/place-files.md]
+- Rojo projects: keep default.project.json, sources, *.model.json, *.meta.json, *.rbxm(x), and rokit.toml, wally.toml, selene.toml, .luaurc if used. Meta files change what gets built. [likely] [https://rojo.space/docs/v7/sync-details/]
+
+BINARY AND LARGE FILES
+- .rbxl place and .rbxm model are binary. .rbxlx/.rbxmx are XML and much larger: search them for one thing, never read whole. A place may reach 100 MB. [sure] [https://create.roblox.com/docs/projects/place-files.md]
+- For an open place, asking Studio (script_grep, search_game_tree) is cheaper than searching an exported XML file. [likely] [https://create.roblox.com/docs/studio/mcp.md]
+- No official Roblox LFS list. Candidates: *.rbxl, *.rbxm, FBX, PSD, textures, audio; Roblox says source art goes in Git LFS or Perforce. [likely] [https://create.roblox.com/docs/projects/rojo/fully-managed.md]
+
+LOGS AND ERRORS
+- Studio and player logs: %LOCALAPPDATA%\Roblox\logs (Help > Open Logs Folder). Newest by Last Modified: log_xxxxx_x.txt, RBX-xxxxxxxx.log. May hold private data: do not post. [sure] [https://devforum.roblox.com/t/how-to-post-a-bug-report/24388]
+- Script errors show in the Output window (filter Error/Warning, Client/Server). Through MCP: get_console_output, which documents no filter, so keep game printing low. [sure] [https://create.roblox.com/docs/studio/output.md ; https://create.roblox.com/docs/studio/mcp.md]
+- In a log, search for the script name or "Stack Begin" and fix the first error; the exact line format was not found in a source. [check on his PC]
+- Auto-recovery copies: %LOCALAPPDATA%\Roblox\RobloxStudio\AutoSaves. A safety net to read from, not to delete. [sure] [https://create.roblox.com/docs/projects/place-files.md]
+
+CHECK (short output)
+- Studio checks types in Script Analysis; --!nonstrict is default, --!strict per file, or Workspace.LuauTypeCheckMode for the place. [sure] [https://create.roblox.com/docs/luau/type-checking.md]
+- Command line, Roblox-aware: luau-lsp (community, safety check first; 1.71.0, luau-lsp-win64.zip): luau-lsp analyze --platform=roblox --definitions=@roblox=globalTypes.d.luau --formatter=gnu <sync folder> [sure] [https://github.com/JohnnyMorganz/luau-lsp/blob/main/src/main.cpp]
+- analyze does not download definitions. Get https://luau-lsp.pages.dev/type-definitions/globalTypes.None.d.luau or ...PluginSecurity.d.luau (about 750 KB, never read into chat). Without it, only a warning. [sure] [https://github.com/JohnnyMorganz/luau-lsp/blob/main/src/AnalyzeCli.cpp]
+- --sourcemap=sourcemap.json (from: rojo sourcemap -o sourcemap.json) resolves game paths; --ignore=GLOB hides folders. Without a sourcemap expect weaker results on requires. [likely] [https://github.com/JohnnyMorganz/luau-lsp/blob/main/README.md]
+- Official luau-analyze (luau-windows.zip; safety check): luau-analyze --mode=strict --formatter=gnu <path>. Knows no Roblox globals (game, workspace): use for pure Luau modules only. [sure] [https://github.com/luau-lang/luau/blob/master/CLI/src/Analyze.cpp]
+- Trap: --formatter=plain exits 0 even with errors, in both tools. Use gnu: exit 0 clean, 1 errors (luau-analyze 2 = internal). Errors go to stderr. [sure] [https://github.com/luau-lang/luau/blob/master/CLI/src/Analyze.cpp]
+- Studio run: %LOCALAPPDATA%\Roblox\Versions\[version]\RobloxStudioBeta.exe --task RunScript --localPlaceFile "<abs>\game.rbxl" --runScriptFile "<abs>\smoke.luau" --outputFile "<abs>\out.log" --quitAfterExecution [sure] [https://create.roblox.com/docs/studio/cli.md]
+- The [version] folder changes with updates. No place given = empty baseplate. It opens a Studio window (--background is Mac only). Verbose logs go to stdout: redirect to a file. [sure] [https://create.roblox.com/docs/studio/cli.md]
+- No exit codes are documented: print a marker such as SMOKE OK after the last assert and search out.log for it. Wait for Studio to close first. [likely] [https://create.roblox.com/docs/studio/cli.md]
+- Playtest through MCP: start_stop_play, get_console_output, start_stop_play to stop. [sure] [https://create.roblox.com/docs/studio/mcp.md]
+- Built-in tests: TestService:RegisterSuite / RegisterTest / RunTestsAsync, in a playtest or Team Test only (not Edit mode, command bar or live). Print result.Summary. [sure] [https://create.roblox.com/docs/reference/engine/classes/TestService.md]
+- Cloud run (Open Cloud Luau Execution): 5 min, 10 unfinished tasks per place, last 450 KB of logs, task info 24 h. The user creates and holds the API key; never in chat or Git. [sure] [https://create.roblox.com/docs/cloud/reference/features/luau-execution.md]
+- In a cloud task physics and the place's scripts do not run, but DataStore calls can hit real data. COMPLETE proves only what the posted script asserted. [sure] [https://create.roblox.com/docs/cloud/reference/features/luau-execution.md]
+- Do not assume cloud tasks cannot change the place: the page says both "cannot be persisted" and that SavePlaceAsync saves. [sure] [https://create.roblox.com/docs/cloud/reference/features/luau-execution.md]
+
+EDIT
+- Synced files are plain text and safe to edit; changes flow both ways without restart, and sync resumes when the place reopens. [sure] [https://create.roblox.com/docs/scripting/sync.md]
+- Files changed while Studio was closed (also git pull/checkout) open a conflict dialog, Keep Studio or Keep Disk: he reads the added/changed/deleted list before choosing. [sure] [https://create.roblox.com/docs/scripting/sync.md]
+- While sync is live, switching Git branch also rewrites the scripts in Studio. [likely] [https://create.roblox.com/docs/scripting/sync.md]
+- For a synced script use one route, the file on disk, not also multi_edit or typing in Studio. multi_edit on a wrong path CREATES a new script. [likely] [https://create.roblox.com/docs/studio/mcp.md]
+- Script Sync ignores attributes and tags (data loss risk) and other instance types: sync script-only folders. No duplicate or file-system-unsafe names. [sure] [https://create.roblox.com/docs/scripting/sync.md]
+- Do not delete a top-level synced folder or script on disk: in Studio use Script Sync > Stop Sync first. [sure] [https://create.roblox.com/docs/scripting/sync.md]
+- Folders starting with "." and empty folders are not synced (Roblox staff, forum). [likely] [https://devforum.roblox.com/t/full-release-studio-script-sync/4688454]
+- Rojo: Studio edits in Rojo-managed folders are overwritten. Protect art with $ignoreUnknownInstances; guard the target with servePlaceIds. [sure] [https://create.roblox.com/docs/projects/rojo/partially-managed.md ; https://create.roblox.com/docs/projects/rojo.md]
+- Rojo live sync cannot set MeshPart.MeshId, terrain or CSG ("rojo build" can). Fully managed setups drop unexported Studio edits at rebuild. Solo, one place: Script Sync fits. [sure] [https://create.roblox.com/docs/projects/rojo/fully-managed.md ; https://create.roblox.com/docs/projects/file-based-workflows.md]
+
+STUDIO CONNECTION (MCP)
+- Turn on: Assistant > ... > Manage MCP Servers > Enable Studio as MCP server; Quick connect lists Claude Code. Manual: cmd.exe /c %LOCALAPPDATA%\Roblox\mcp.bat [sure] [https://create.roblox.com/docs/studio/mcp.md]
+- It can read and change ANY place the account can open. Every call takes studio_id from list_roblox_studios: check the name and place ID. [sure] [https://create.roblox.com/docs/studio/mcp.md]
+- Keep answers small: script_grep (max 50) or script_search (max 10), then script_read a line range; search_game_tree with path and depth; print little from execute_luau. [sure] [https://create.roblox.com/docs/studio/mcp.md]
+- Forum report (July 2026): script_grep/script_read served stale text of large open scripts; check the disk file before line-based edits. [check on his PC] [https://devforum.roblox.com/t/scriptgrep-scriptread-serve-stale-script-source-line-numbers-and-content-lag-the-live-editor-document/4739952]
+- Ask him before upload_image, insert_asset, generate_*, save_place (new version, never publishes) and open_cloud_invoke. Uploaded assets are permanent. [sure] [https://create.roblox.com/docs/studio/mcp.md ; https://create.roblox.com/docs/studio/mcp-open-cloud.md]
+- Open Cloud permissions start at "Balanced" (low and moderate risk already on) per published game; he can pick "Safe" in MCP Permissions. [sure] [https://create.roblox.com/docs/studio/mcp-open-cloud.md]
+
+LONG JOBS AND SEEING
+- No local engine build for a Roblox game; waits are Studio loading, uploads, generation, cloud tasks. Keep one Studio open and reuse it. [likely] [https://create.roblox.com/docs/studio/mcp.md]
+- One screenshot: MCP screen_capture, only when text cannot answer; video in playtests costs much more. [sure] [https://create.roblox.com/docs/studio/mcp.md]
+
+DOCUMENTATION
+- Add .md to a docs URL. Find pages with https://create.roblox.com/docs/api/search?q=percent%20encoded%20question (check "error"). Do not guess URLs. [sure] [https://create.roblox.com/docs/llms.txt]
+- Never fetch /docs/llms-full.txt (26 MB). Large too: BasePart.md 178 KB, engine llms.txt 171 KB, llms.txt 89 KB, deprecated.md 69 KB: save and search. TweenService.md is 19 KB. [sure] [https://create.roblox.com/docs/llms.txt]
+- Before new code, check /docs/best-practices.json (26 KB, fetch once) for current APIs; APIs marked Pending may not be live. [sure] [https://create.roblox.com/docs/best-practices.json ; https://create.roblox.com/docs/reference/engine/llms.txt]
+
+TRAPS
+- Data stores are per game: a dev PLACE in the live game shares real player data. Use a separate GAME for testing; Studio API access writes live data. [sure] [https://create.roblox.com/docs/projects/file-based-workflows.md ; https://create.roblox.com/docs/studio/mcp-open-cloud.md]
+- Creator Store models can carry obfuscated or backdoor scripts: look through an inserted model's scripts (e.g. search for require( ) and remove suspicious ones. [likely] [https://create.roblox.com/docs/projects/place-files.md]
+- Team Create Drafts + Script Sync: one beta-era report (May 2026) of module source wiped by syncing older files. Drafts is off by default; leave it off. [likely] [https://devforum.roblox.com/t/studio-script-sync-now-in-beta/4065468/184 ; https://create.roblox.com/docs/projects/collaboration.md]

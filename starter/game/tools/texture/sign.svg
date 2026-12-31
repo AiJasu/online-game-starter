@@ -1,0 +1,27 @@
+<!-- Example sign. Copy it, change words, colors and the picture, then: python tools/texture/texture.py sign FILE.svg TARGET
+     Any shape works, viewBox decides it. textLength = width of a line: change it together with the words. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 768">
+  <defs>
+    <pattern id="stripes" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+      <rect width="22" height="44" fill="#1d1a17"/>
+    </pattern>
+  </defs>
+  <rect width="512" height="768" fill="#d8b24a"/>
+  <rect x="26" y="26" width="460" height="716" fill="none" stroke="#1d1a17" stroke-width="5"/>
+  <rect x="36" y="36" width="440" height="34" fill="url(#stripes)"/>
+  <rect x="36" y="698" width="440" height="34" fill="url(#stripes)"/>
+  <g fill="#1d1a17" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif">
+    <text x="256" y="192" font-size="122" textLength="416" lengthAdjust="spacingAndGlyphs">WATCH OUT</text>
+    <rect x="46" y="546" width="420" height="80"/>
+    <text x="256" y="608" font-size="62" fill="#d8b24a" textLength="384" lengthAdjust="spacingAndGlyphs">WEAK FLOOR</text>
+    <text x="256" y="670" font-size="29" textLength="400" lengthAdjust="spacingAndGlyphs">ONE AT A TIME. STAY NEAR THE WALL.</text>
+  </g>
+  <!-- triangle: a person falls through a broken floor -->
+  <path d="M256 236 L426 520 L86 520 Z" fill="#d8b24a" stroke="#a3271f" stroke-width="24" stroke-linejoin="round"/>
+  <g fill="none" stroke="#1d1a17" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 446 H206 L220 462"/>
+    <path d="M362 446 H306 L292 462"/>
+    <path d="M256 374 V424 M256 382 L220 350 M256 382 L292 350 M256 424 L238 456 L244 484 M256 424 L276 452 L272 484"/>
+  </g>
+  <circle cx="256" cy="342" r="17" fill="#1d1a17"/>
+</svg>

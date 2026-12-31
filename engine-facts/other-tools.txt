@@ -1,0 +1,72 @@
+OTHER TOOLS: Blender, Git / Git LFS / GitHub, own server (Node.js or .NET), SQLite / PostgreSQL. Checked 2026-12-26. Suggestions, not rules.
+The Node 22 and Git lines were tried. The Blender, .NET, psql and sqlite3 lines rest on documentation only.
+== READ ==
+[sure] Git, short first: git status -sb; git diff --stat (or --name-status), then git diff -- <one file> (-U1 = less context); git log --oneline -n 10. [https://git-scm.com/docs/git-diff ; https://git-scm.com/docs/git-status]
+[sure] git status -uno hides untracked files, so brand-new files vanish from the list too: do not use it to decide what to commit. [https://git-scm.com/docs/git-status]
+[sure] PostgreSQL structure, not rows: psql -X -w -P pager=off -d <db> -c "\dt" (tables) or -c "\d name"; pg_dump -s -w -t name <db>; add LIMIT to queries, -At gives bare rows. [https://www.postgresql.org/docs/current/app-psql.html ; https://www.postgresql.org/docs/current/app-pgdump.html]
+[sure] SQLite structure: sqlite3 -readonly game.db ".tables" or ".schema name". [https://sqlite.org/cli.html]
+[sure] Without the sqlite3 program, Node's node:sqlite can do it: new DatabaseSync(file,{readOnly:true}), then SELECT sql FROM sqlite_schema (on 22 it prints an ExperimentalWarning). [https://nodejs.org/api/sqlite.html + test]
+[check on his PC] Whether these programs are there: sqlite3 --version ; psql --version ; blender --version. [https://sqlite.org/cli.html]
+== LEAVE ==
+[sure] Node: node_modules/, dist/, out/, logs/, *.log, .cache/, *.tsbuildinfo. [https://raw.githubusercontent.com/github/gitignore/main/Node.gitignore]
+[sure] .NET: bin/, obj/, TestResults/, .vs/ (the template also ignores log/, logs/, artifacts/). [https://raw.githubusercontent.com/github/gitignore/main/VisualStudio.gitignore]
+[sure] Those broad names can also hide a hand-made folder (bin, logs, out); git check-ignore -v <path> shows which rule matched. [https://git-scm.com/docs/git-check-ignore]
+[sure] Blender's *.blend1, *.blend2 are older saves (2 by default): ignore them in Git, never edit or export from them. [https://docs.blender.org/manual/en/latest/editors/preferences/save_load.html]
+== KEEP IN GIT ==
+[sure] .gitattributes (LFS and diff rules): without it in the repository other copies do not get the same rules. [https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage]
+[sure] package-lock.json: commit it, do not read it; hide it in diffs with git diff -- . ":(exclude)package-lock.json". [https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json]
+[sure] The Node ignore template leaves out .env and .env.* (passwords, keys) but keeps .env.example. [https://raw.githubusercontent.com/github/gitignore/main/Node.gitignore]
+[likely] Keep database files (.db, .db-wal) out of Git and commit the schema or migration scripts; a copy taken while the database is being written can be broken. [https://sqlite.org/howtocorrupt.html]
+== BINARY ==
+[sure] .blend is binary and may be Zstandard-compressed: never open or grep it. [https://docs.blender.org/manual/en/latest/files/blend/open_save.html]
+[sure] List its contents with a script: with bpy.data.libraries.load(path) as (src,dst): print(src.objects, src.materials, src.actions). Run: blender -b --factory-startup --python-exit-code 1 -P list.py [https://docs.blender.org/api/current/bpy.types.BlendDataLibraries.html]
+[sure] Big text scenes: git diff -- . ":(exclude)*.unity", or commit "*.unity -diff" in .gitattributes (diff then says only "Binary files differ"). Not the "binary" macro: it also turns off merging. [https://git-scm.com/docs/gitattributes + test]
+== LOGS ==
+[sure] Blender crash: <blendname>.crash.txt in the temporary directory (normally %TEMP%); blender_debug_log.cmd in the install folder collects blender_debug_out.txt. [https://docs.blender.org/manual/en/latest/troubleshooting/crash.html]
+[sure] Blender noise: -q, --log-level error, --log-file <path>. [https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html]
+[sure] Node with pino: one JSON line per call, level 30 info, 40 warn, 50 error, 60 fatal; goes to stdout unless given a file. Errors only: rg '"level":(50|60)' server.log | tail -n 20 [https://raw.githubusercontent.com/pinojs/pino/main/docs/api.md]
+[sure] .NET: AddJsonConsole, or "FormatterName": "json" under Logging:Console, logs a "LogLevel" field (leave Indented off = one line each); Logging__LogLevel__Default=Warning cuts noise. [https://learn.microsoft.com/en-us/dotnet/core/extensions/console-log-formatter ; https://learn.microsoft.com/en-us/dotnet/core/extensions/logging]
+[sure] npm's own failures: debug logs in _logs inside the npm cache (Windows default %LocalAppData%\npm-cache). [https://docs.npmjs.com/cli/v11/using-npm/logging ; https://docs.npmjs.com/cli/v11/using-npm/config]
+== CHECK ==
+[sure] Blender script: add --python-exit-code 1 BEFORE -P, or a Python error may not fail the run. It covers Python exceptions only, so also check the output file exists and is new. [https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html]
+[sure] node --check file.js is syntax only, one file: a missing require or undefined name exits 0, and a second file on the line is ignored. [https://nodejs.org/api/cli.html + test]
+[sure] Node runs .ts by stripping the types: no type check, tsconfig.json ignored (a file with a type error ran, exit 0). [https://nodejs.org/api/typescript.html + test]
+[sure] Type check: install typescript in the project, then npx --no tsc --noEmit --incremental --pretty false. Naming files on the line makes tsc ignore tsconfig.json. [https://www.typescriptlang.org/docs/handbook/compiler-options.html]
+[sure] Trap: without typescript installed, plain "npx tsc" in a non-interactive shell installs an unrelated deprecated package named tsc without asking. [https://docs.npmjs.com/cli/v11/commands/npm-exec ; https://registry.npmjs.org/tsc/latest]
+[sure] Node tests, short: node --test --test-reporter=dot (details only for failures, exit 1); npm test --silent drops npm's banner. [https://nodejs.org/api/test.html + test]
+[sure] No test files: "tests 0", exit 0. Files are found by name, e.g. *.test.js, *-test.js, test-*.js, test/**. [https://nodejs.org/api/test.html + test]
+[sure] A --test-name-pattern that matches nothing still showed "tests 1, pass 1", exit 0 (Node 22): read the test names, not only the counts. [test; https://nodejs.org/api/test.html]
+[sure] .NET build, short: dotnet build -v q --nologo "-clp:ErrorsOnly;NoSummary" (keep the quotes); --no-restore once restored; -warnaserror makes warnings fail. [https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build ; https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference]
+[sure] dotnet test (VSTest, default): exit 0/1. No tests found, or a --filter matching none, is a warning with exit 0 unless TreatNoTestsAsError is true in .runsettings. --no-build only right after a build. [https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test-vstest]
+[sure] If global.json (or, from .NET 11, DOTNET_TEST_RUNNER) picks Microsoft.Testing.Platform: exit 2 = test failed, 8 = no tests, 5 = bad option. [https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test ; https://learn.microsoft.com/en-us/dotnet/core/testing/microsoft-testing-platform-troubleshooting]
+[sure] SQL scripts: psql -v ON_ERROR_STOP=1 (exit 3 = script error; without it the script runs on and can end 0); sqlite3 -bail. [https://www.postgresql.org/docs/current/app-psql.html ; https://sqlite.org/cli.html]
+== EDIT ==
+[sure] Blender arguments run in order: -o before -f/-a, and a .blend opened after -o overwrites it. After -- they go to the script (sys.argv). -b = no window, --factory-startup = skip personal startup file. [https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html]
+[sure] glb: bpy.ops.export_scene.gltf(filepath=..., export_format='GLB'). use_selection=True; export_apply=True applies modifiers but then NO shape keys; animations on, cameras and lights off by default. [https://docs.blender.org/api/current/bpy.ops.export_scene.html ; https://github.com/KhronosGroup/glTF-Blender-IO]
+[sure] EEVEE's name is BLENDER_EEVEE in 5.0+, BLENDER_EEVEE_NEXT in 4.2 to 4.5: check the version first. [https://developer.blender.org/docs/release_notes/5.0/python_api/ ; https://developer.blender.org/docs/release_notes/4.2/python_api/]
+[check on his PC] blender.exe: manual shows C:\Program Files\Blender Foundation\Blender\blender.exe; the folder may carry a version number. List once, write the exact path into CLAUDE.md. [https://docs.blender.org/manual/en/latest/advanced/command_line/launch/windows.html]
+== LONG JOBS ==
+[sure] A server never exits. Start check in Git Bash: timeout 10 node server.js -> 124 = still running at the limit, another code = it stopped by itself; read its first lines too. [https://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html + test]
+[sure] That is Git Bash only: in PowerShell, "timeout" is a different Windows command (a pause). [https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/timeout]
+[likely] timeout around "npm start" also freed the port in one test; if "port in use" still appears, look for a leftover process. [test]
+[sure] Node tests that hang (server left open): --test-force-exit; per-test limit --test-timeout=<ms> (default none). [https://nodejs.org/api/cli.html]
+[sure] dotnet test --blame-hang-timeout 2m ends a hung test and writes a dump file (large; do not read it). [https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-test-vstest]
+== DOCUMENTATION ==
+[sure] Blender API for one version, one class page: https://docs.blender.org/api/<version>/<name>.html (not the whole index). [https://docs.blender.org/api/5.0/bpy.types.BlendDataLibraries.html]
+[sure] Node docs for one version: https://nodejs.org/docs/latest-v22.x/api/<module>.html ; most git commands print short help with -h. [https://nodejs.org/docs/latest-v22.x/api/test.html ; https://git-scm.com/docs/gitcli]
+== SEEING ==
+[check on his PC] Small preview (recipe not run; scene needs a camera): s=bpy.context.scene; s.render.engine='BLENDER_WORKBENCH'; s.render.resolution_percentage=25; s.render.filepath='C:/.../p.png'; bpy.ops.render.render(write_still=True) [https://docs.blender.org/api/current/bpy.ops.render.html ; https://github.com/blender/blender/blob/main/tests/python/workbench_render_tests.py]
+[sure] For materials lower the samples: EEVEE s.eevee.taa_render_samples=8 (default 64); Cycles s.cycles.samples=8 (default 4096). [https://docs.blender.org/api/current/bpy.types.SceneEEVEE.html ; https://github.com/blender/blender/blob/main/intern/cycles/blender/addon/properties.py]
+[sure] EEVEE does not render on a "headless" Windows system (no display). [https://docs.blender.org/manual/en/latest/render/eevee/limitations/limitations.html]
+[check on his PC] On his logged-in desktop, blender -b should still render; if it fails on graphics, use Cycles with few samples instead of retrying. [same page]
+== LARGE FILES ==
+[sure] GitHub: warning over 50 MiB, blocked over 100 MiB (browser upload 25 MiB); repository ideally under 1 GB, strongly under 5 GB. [https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github]
+[sure] LFS on Free and Pro: 10 GiB storage + 10 GiB download a month; every new version counts in full; downloads (Actions too) count. [https://docs.github.com/en/billing/concepts/product-billing/git-lfs]
+[sure] Before adding big files: git lfs install (once per Windows user), git lfs track "*.blend", commit .gitattributes; git lfs ls-files shows what is in LFS. [https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage ; https://github.com/git-lfs/git-lfs/blob/main/docs/man/git-lfs-ls-files.adoc]
+[sure] Already committed files do not move by themselves. git lfs migrate info --everything only reports. After tracking: migrate import --no-rewrite <file> (new commit; the old copy stays in history). [https://raw.githubusercontent.com/git-lfs/git-lfs/main/docs/man/git-lfs-migrate.adoc]
+[sure] migrate import --include="*.blend" --everything rewrites history and needs a force-push: ask the person first. [https://raw.githubusercontent.com/git-lfs/git-lfs/main/docs/man/git-lfs-migrate.adoc]
+[sure] Too-big file only in the last, unpushed commit: git rm --cached FILE, then git commit --amend -CHEAD. [https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github]
+== TRAPS ==
+[sure] What has gone into LFS on GitHub keeps counting even after removal; only deleting and recreating the repository (issues go too) or GitHub support removes it. [https://docs.github.com/en/repositories/working-with-files/managing-large-files/removing-files-from-git-large-file-storage]
+[sure] Over the LFS quota: $0 budget = blocked until next month; no spending limit = billed. No payment method: storage over = clones get pointer files and no pushes; download over = LFS off until next month. [https://docs.github.com/en/billing/concepts/product-billing/git-lfs]
+[sure] SQLite game.db-wal is part of the database: never delete it as junk, move it with the .db. Safe copy: VACUUM INTO 'backup.db'. [https://sqlite.org/wal.html ; https://sqlite.org/howtocorrupt.html]
