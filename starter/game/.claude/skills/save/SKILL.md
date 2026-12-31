@@ -5,6 +5,8 @@ description: Save the work safely - run the check, look for secrets, commit, mer
 
 # Save
 
+**No GitHub** (`git remote` prints nothing): do everything here except the uploads, and do not ask for one. The work is then only on this PC: say that once after the first playable version, and offer GitHub (`docs/CLAUDE-SETUP.md`, "Without GitHub") or a copy on a USB stick.
+
 1. Run the check command from `CLAUDE.md`. If it fails, say so in one line. Broken work is saved only on its branch, never in the main version. If there is no check command yet, or it cannot run, say that nothing was checked automatically.
 2. Rewrite `docs/PROGRESS.md`: one page, keep all its headings. No addresses, codes or real names.
    - If he could notice the change and has not said whether it works, ask now, not in step 6. If it goes into the main version, write the new version number at "Latest playable version".

@@ -23,6 +23,10 @@ friends.
 
 ## Part 1: setup
 
+**GitHub is his choice.** Before step 2 ask once: "Do you want a private copy of your game online, on GitHub? It is free. You
+need it if friends will build with you, and it saves your game if this PC breaks." If he says no, follow "Without GitHub"
+below the table. itch.io and Google are never part of the first setup.
+
 | Step | Claude does | Tell him | Done when |
 |---|---|---|---|
 | 1. Look at the PC | Looks up the PC (command below) and keeps the result for step 8. Checks that `winget` works and that `C:\dev` would not be in OneDrive. If this folder is not `C:\dev\setup` yet, copies it there | | `C:\dev\setup\CLAUDE-SETUP.md` exists |
@@ -39,6 +43,17 @@ friends.
 
 The friends need no GitHub account to give ideas and to test. Only someone who later builds with an own Claude needs
 one, and is then invited to `game`.
+
+**Without GitHub**
+- Step 2: install only Git. Skip steps 3, 4 and 5.
+- Step 6: `git init -b main C:\dev\game` and the empty folder `C:\dev\incoming`. In that repository set the Git name to a
+  nickname he picks and the address to `player@localhost`.
+- Step 7: leave the "Source control" line out of the text.
+- Step 8: in `C:\dev\game\CLAUDE.md` the row "The repository" becomes "only on this PC, no GitHub".
+- Step 10: the same checks and the commit, no upload.
+- Step 11: in test 3 only the line and the commit, no push.
+- He can add GitHub any day: then do steps 2 to 7 and 10 for the folder that is already there (`gh repo create game --private
+  --source C:\dev\game --remote origin` instead of step 6) and correct that row.
 
 **Step 1, command**
 

@@ -4,13 +4,15 @@ You say what you want, Claude builds it. You do not need to know how to program.
 
 ## Accounts
 
-You need these free accounts later. **Do not make them now.** Claude opens the right page and helps you when it is time.
+**Only if you want to play or build with friends.** Alone you need none of these.
+
+They are free. Do not make them now. Claude opens the right page and helps you when it is time.
 
 | Account | What it is for | When |
 |---|---|---|
-| [GitHub](https://github.com) | Keeps a private copy of your game online | During the setup |
+| [GitHub](https://github.com) | A private online copy of your game. Friends can build with you | Claude asks during the setup |
 | [itch.io](https://itch.io) | Sends the game to your friends | When there is something to play |
-| [Google](https://accounts.google.com/signup) | A shared list for your friends' ideas | Later, only if you want it |
+| [Google](https://accounts.google.com/signup) | A shared list for your friends' ideas | When your friends have ideas |
 
 ## Start
 

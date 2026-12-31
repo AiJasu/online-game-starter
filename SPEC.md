@@ -10,7 +10,7 @@ adapts to his answers and suggests what fits, before anything is built.
 
 | Who | Does what | Needs |
 |---|---|---|
-| The owner of the game ("he") | Decides what the game is, runs Claude, approves every request, plays each new version | Claude Pro, GitHub, a Windows PC |
+| The owner of the game ("he") | Decides what the game is, runs Claude, approves every request, plays each new version | Claude Pro, a Windows PC, GitHub if he wants it |
 | The other friends (1 to 5, perhaps up to 10 testers) | Test, write ideas, bugs and changes into the shared Google Doc | A Google account, an itch.io account and a Windows PC. No GitHub |
 | Claude | Asks, plans, explains, writes the code, runs the checks, keeps the notes. Its helper `expert` looks at networking, saving, login and server first | The files in section 4 |
 
@@ -27,7 +27,7 @@ less safe or impossible to change later, Claude says so before building.
 - **Usage credits switched off** (Settings, Usage), so the bill cannot grow.
 - **"Help Improve our AI models" switched off** in the privacy settings. Data is then kept 30 days, not up to 5 years.
 - **No `ANTHROPIC_API_KEY` on his PC.** If it is set, Claude Code bills that key and not the subscription.
-- **GitHub Free** is enough. No payment card on the account means no surprise bill.
+- **GitHub Free** is enough, and only needed for an online copy or friends who build. No payment card on the account means no surprise bill.
 - **Server:** nothing at first. Later one small server at a fixed price (section 9).
 - **Selling the game:** the terms of the personal plans can forbid "commercial or business purposes", depending on the country.
   A free game with friends fits. Moving to Max later does not change this, because Max is a personal plan
@@ -122,6 +122,8 @@ part "Safety" is fixed. The rest are defaults: if one slows him down or he wants
 These are instructions, so Claude can still get them wrong. The permission settings are the harder limit.
 
 ## 6. GitHub: one private repository
+
+GitHub is his choice. Without it the same Git repository lives only on his PC, and he can add GitHub any day.
 
 `game` holds the code, the rules and the notes. At first only the owner is in it. Whoever later builds is invited.
 Who else gets access is his decision.
