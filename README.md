@@ -11,9 +11,9 @@ You also need these free accounts. **Do not make them now.** Claude opens the ri
 
 | Account | What it is for | When |
 |---|---|---|
-| GitHub | Keeps a private copy of your game online | During the setup |
-| itch.io | Sends the game to your friends | When there is something to play |
-| Google | A shared list for your friends' ideas | Later, only if you want it |
+| [GitHub](https://github.com) | Keeps a private copy of your game online | During the setup |
+| [itch.io](https://itch.io) | Sends the game to your friends | When there is something to play |
+| [Google](https://accounts.google.com/signup) | A shared list for your friends' ideas | Later, only if you want it |
 
 ## Start
 

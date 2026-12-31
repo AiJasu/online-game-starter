@@ -2,9 +2,9 @@
 
 ## Get the game
 
-1. Make an itch.io account.
+1. Make an [itch.io account](https://itch.io/register).
 2. Open your key link -> "Claim my key". Do not share the link.
-3. Get the itch app from itch.io/app. Use the same account.
+3. Get the [itch app](https://itch.io/app). Use the same account.
 4. Install the game there. It updates by itself when the app starts.
 
 **The game says "please update"?** Restart the itch app.
