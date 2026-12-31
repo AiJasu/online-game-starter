@@ -1,24 +1,46 @@
 # Build an online game with Claude
 
-Paste this into Claude, under **Code**, in any folder. Choose **Sonnet** and **Auto**.
+You say what you want, Claude builds it. You do not need to know how to program.
+
+## What you need
+
+- A PC with Windows 11
+- The [Claude app](https://claude.com/download) with a paid plan. Pro is enough to start.
+
+You also need these free accounts. **Do not make them now.** Claude opens the right page and helps you when it is time.
+
+| Account | What it is for | When |
+|---|---|---|
+| GitHub | Keeps a private copy of your game online | During the setup |
+| itch.io | Sends the game to your friends | When there is something to play |
+| Google | A shared list for your friends' ideas | Later, only if you want it |
+
+## Start
+
+1. Open the Claude app and click **Code**.
+2. Start a new session. Any folder is fine.
+3. Next to the text box, choose **Sonnet** and **Auto**.
+4. Copy this text, paste it into Claude and press Enter:
 
 ```text
 Download https://github.com/AiJasu/online-game-starter/archive/refs/heads/main.zip and unpack it so that C:\dev\setup\CLAUDE-SETUP.md exists. Then read that file and do part 1 with me.
 ```
 
-Claude does the rest and tells you when it needs you.
+5. Do what Claude asks. It does the rest itself.
 
 ## After the setup
 
-New session in `C:\dev\game` for each bigger thing.
+Start a new session, choose the folder `C:\dev\game` and type what you want. For example:
 
 | You want to | Type |
 |---|---|
-| Plan the game (first) | `let's plan my game` |
-| Quickly try an idea | `quick test: ` and your idea |
-| Work on it | what you want, or `what is next?` |
-| Give it to your friends | `send it to my friends` |
+| Plan the game (do this first) | `let's plan my game` |
+| Try an idea quickly | `quick test: ` and your idea |
+| Continue | `what is next?` |
+| Send the game to your friends | `send it to my friends` |
 
-**Streaming?** Claude stays out of your private folders and tells you when to hide the screen.
+Start a new session for each big task.
 
-[FRIENDS.md](FRIENDS.md) is for your friends. All other files are for Claude.
+**Do you stream?** Claude stays out of your private folders and tells you when to hide the screen.
+
+**Your friends** only need [this page](FRIENDS.md). You do not have to read the other files, they are for Claude.
