@@ -180,7 +180,7 @@ with the reason, and he decides.
 | Engine | Strong when | Hard when |
 |---|---|---|
 | Godot | Claude should do nearly everything, the PC is weak, costs must stay low | Hit registration must be perfect from day one, graphics must be realistic |
-| Unity | Shooting between players matters most and ready parts are welcome | He wants no work in the editor. Its rules for AI tools are strict and partly unclear |
+| Unity | Shooting between players matters most and ready parts are welcome | He wants no work in the editor. AI tools may only use its command line, and that rule can change |
 | Unreal | Realistic graphics matter most and the PC is strong | Claude should do nearly everything. Its server and level files need much work by hand |
 | Browser | A quick test whether an idea is fun, at any time, also before the interview | The final game, which is meant to be a downloaded PC game |
 | Roblox | The friends already play it and the least technical work matters | He wants his own server, own look or own rules |
