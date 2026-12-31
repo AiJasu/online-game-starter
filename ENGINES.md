@@ -107,7 +107,10 @@ and the server confirms them.
 - **AI tools:** since 16 November 2026 the terms allow AI only through approved routes. Unity's own command-line tool is named
   as approved, also for an AI he runs himself. So use that tool, and Unity's own plugin for Claude Code if he wants it. No
   third-party tools that let an AI control the editor. Unity can change this at any time. The terms name no exception for
-  the free tier, only that Unity's paid build server is not part of it.
+  the free tier, only that Unity's paid build server is not part of it. The editor terms count automatic builds, tests and AI
+  tasks without the editor's window as build server work, and do not say whether the free licence may do them on one's own
+  PC. So on the free licence keep the editor open and compile, test and build in there with `unity command`, not with
+  `-batchmode`, `unity build`, `unity test` or `unity run`.
 - **Weak:** reports from people using Claude say more has to be done by hand in the editor.
 - **Installing it:** Claude installs Unity's command-line tool with `winget install --id Unity.CLI -e --source winget`, then the
   editor with `unity install 6000.7.1f1 --yes --non-interactive` (about 4 GB to download). In between he signs in on the page
