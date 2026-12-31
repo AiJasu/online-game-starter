@@ -53,13 +53,16 @@ in every chat, so that no later chat has to find this out again.
    becomes a tangle, and that is a reason people name for giving up a game they built with Claude.
 9. Write the notes, fill in the commands in `CLAUDE.md`, and go straight on with the two moving players.
 
-One small check script is enough. Do not build a tool around the engine.
+One small check script is enough. Do not build a tool around the engine. For Unity it is there already, `tools/unity/u.ps1`, so points
+4 to 6 are done: only write the bot. With another engine delete the folder `tools/unity`.
 
 ## Testing in the game without him
 
 Claude does most of the testing. He is there for what only a player can judge. Take the cheapest step that answers the
 question and stop there. While the foundation is being built, one quick test per step is enough. A test that keeps him waiting
-is too long: do it in one call that ends by itself, and let the game run faster than normal while a bot plays.
+is too long: do it in one call that ends by itself, and let the game run faster than normal while a bot plays. Do that with
+fixed steps (every frame the same piece of game time) and a fixed random seed, not by turning up the game speed: otherwise the
+same game passes once and fails once, and you look for bugs that are not there.
 
 1. The code check.
 2. Start the game or the server without graphics for a few seconds. No errors in the log?

@@ -3,7 +3,10 @@
 These ways are tested, so do not search for others. Loud things sound best as recordings mixed with a few layers from code,
 steps as a clean recording. Sounds made only by code sound cheap.
 
-**Install once** (the app asks him for each): `winget install --id Python.Python.3.13 -e --source winget`, then
+**Blender is there?** Then install nothing: Blender's own Python has all that is needed, also for `texture.py`. Write it where
+these pages say `python`: `"/c/Program Files/Blender Foundation/Blender 5.3/5.3/python/bin/python.exe"` in Bash, with the version that is there.
+
+**No Blender: install once** (the app asks him for each): `winget install --id Python.Python.3.13 -e --source winget`, then
 `python -m pip install -q numpy`. In the session that installed it, `python` is not found yet. Until the next session write
 `"$LOCALAPPDATA/Programs/Python/Python313/python.exe"` in Bash or `& "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"`
 in PowerShell.
@@ -56,5 +59,5 @@ distance. "The gun sounds weak" is then a changed number.
 | Engine | Use |
 |---|---|
 | Godot | wav for short sounds, ogg for music. `AudioStreamRandomizer` for variants, `AudioStreamPlayer3D` for others, `AudioStreamPlayer` for himself. `max_polyphony` is 1 at first and cuts off the last shot. `AudioEffectHardLimiter` on Master. From 4.7 on area echo does nothing until `area_mask` is set |
-| Unity | Import: ADPCM for steps and shots, PCM for the menu, Vorbis with streaming for music. Own small picker with `PlayOneShot`, `spatialBlend` 1 for others. "Force To Mono" off, the files are mono already |
+| Unity | Import: ADPCM for steps and shots, PCM for the menu, Vorbis with streaming for music. Own small picker with `PlayOneShot`, `spatialBlend` 1 for others. "Force To Mono" off, the files are mono already. Files in `Resources/Sounds`, loaded by name. "AudioSource not found": the line `"com.unity.modules.audio": "1.0.0"` is missing in `Packages/manifest.json`. Count each sound when it plays and let the bot say which one never did |
 | Unreal | `Sound Attenuation` for distance and walls, `Sound Concurrency` for how many at once, random choice in a Sound Cue or MetaSound. These are not text files: make them with editor Python or C++ |

@@ -100,6 +100,7 @@ All of these are ready in the downloaded kit and are copied during the setup.
 | `tools/sound/` | Makes sounds from free recordings with ready recipes: shots, steps, doors, explosions and more. Knows about 140 good recordings and 24 recorded guns, and writes down the source |
 | `tools/texture/` | Makes concrete, metal and other plain surfaces by code, puts damage on fetched ones and makes signs look old |
 | `tools/model/` | Turns a short list of parts into a finished model for the engine, with a check and a picture, in about a second. Needs Blender |
+| `tools/unity/` | Only for Unity: compiles, lets a bot play, takes a picture and builds, each with one command. Deleted when another engine is chosen |
 | `tools/keep-simple.ps1` | Gives long jobs a time limit and, once per save, names what became too slow or too big. Says only FINE when all is well |
 | `.gitignore` | Keeps secrets, saves, databases and build output out. Made before the first code |
 

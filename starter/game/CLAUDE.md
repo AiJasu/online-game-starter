@@ -75,7 +75,8 @@ How this engine behaves: @docs/ENGINE-NOTES.md
    If he would rather go on, your own passed test is enough to merge. Then name the next task in one line and wait for
    his yes. If you did not start the game in this answer, offer to start it or name `play.cmd` in one line, instead
    of giving steps.
-4. After each working step commit on the branch: by file or folder, `tools/check-secrets.ps1` first. No notes and no upload,
+4. After each working step commit on the branch, in one command: `git add` by file or folder, then `tools/check-secrets.ps1`
+   (it looks only at what was added), then `git commit`. No notes and no upload,
    that is `save`. Your message to him then: what he can do now, what nobody has tried yet and what comes
    next, in about 100 words. Of your test only that it passed.
 5. After two failed fixes of the same problem, ask `expert`, with everything that was tried.

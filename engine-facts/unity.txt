@@ -1,21 +1,32 @@
-UNITY 6.7 ON WINDOWS - checked 2026-12-26. Suggestions, not rules. <p> = project folder. Only FAST LOOP was run on an installed Unity.
-FAST LOOP (run on 6000.7.1f1 with Unity Pipeline 1.2.0, 2026-12-31; the editor stays open, also in the background)
-- Never a fixed pause and never an own polling loop: every step below waits by itself and ends at once. Copy these lines into docs/ENGINE-NOTES.md.
-- Ready? "unity status --until-ready --project-path <p>" (under 1 s when it is open)
-- Compile: "unity recompile" from <p> (about 5 s) waits and lists the errors. Change all files first, then compile once.
-- Try a number without compiling: keep speeds, damage and the like as "public static float", not "const", then "unity command script eval --file build/try.cs" sets them while the game runs (under 1 s). With [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] on that class they also stay for the next round, until the next compile. Write the value that he likes into the code afterwards.
-- C# for eval goes into a file: Windows PowerShell removes the quotes from code on the command line. Outside Assets, or Unity compiles it.
-- Bot test (4 to 5 s for three waves; 17 s with pauses and polling). Three calls in ONE command: an eval file that switches the bot on; "unity command editor.playmode start"; "unity command script eval --file tools/bot.cs --timeout 30". Never start play mode inside the eval file: right after a compile its answer then never comes (tried several times). tools/bot.cs:
-    using UnityEngine; using UnityEditor;
-    string line = null; var clock = System.Diagnostics.Stopwatch.StartNew();
-    void Hear(string t, string s, LogType k) { if (t.StartsWith("BOT PASS") || t.StartsWith("BOT FAIL") || k == LogType.Exception) line ??= t; }
-    Application.logMessageReceived += Hear;
-    await Wait.Until(() => { if (EditorApplication.isPlaying) Time.timeScale = 20f; return line != null || clock.Elapsed.TotalSeconds > 25; });
-    Application.logMessageReceived -= Hear; EditorApplication.isPlaying = false; return line ?? "NO RESULT";
-  If a fast game breaks physics or hits, use a lower timeScale. Feel is always judged at normal speed.
-- Picture: "unity command capture game_view --output-path <p>/Logs/shot.png --width 960 --height 540" (under 1 s). It is stretched when the Game window has another shape. To judge a model add "--source camera": right shape, but on-screen text and bars are missing or misplaced.
-- Bright blue in a picture means that Unity still prepares a shader: take it again.
-- Game to double-click: BuildPipeline.BuildPlayer in an eval file builds it in the open editor (a small game took under a minute the first time), and play.cmd starts the exe. Try it yourself as ".\play.cmd". A bot test that passed in the editor is not repeated in the built game, except before friends get it (11 s each time).
+UNITY 6.7 ON WINDOWS - checked 2026-12-26. Suggestions, not rules. <p> = project folder. Only the parts START, FAST LOOP and LEARNED were run on an installed Unity (6000.7.1f1, Unity Pipeline 1.2.0, 2026-12-31, a small third-person shooter for one player).
+START (from nothing to a ready editor: about 1.5 minutes, after Unity itself is installed)
+- "unity projects create Arena --output-dir C:\dev\game --bare --no-cloud" (about 35 s, it imports everything at once). Without --output-dir the project lands in his user folder.
+- Before the first opening: "unity pipeline install" in the project folder (2 s). If the app refuses it, he runs it.
+- "unity open <p>", then "unity status --until-ready --project-path <p>" (first time about 35 s, later 10 s). If the state it prints is "starting" and not "ready", run it again: Unity has restarted itself once. Starting Unity.exe directly opens it without his sign-in.
+- Window "Administrator Privileges Detected": he clicks "Restart as Standard User". It comes when the Claude app runs as administrator.
+- Not ready after a minute, the window says "Opening project..." and <p>\Logs\Editor.log does not grow: it hangs (seen once; the second try was ready in 10 s). End that one Unity.exe and open the project again. A project that is only being imported keeps writing into the log: let it.
+FAST LOOP (the editor stays open, also in the background)
+- All of it is ready in tools/unity/u.ps1: its first lines show how. "check" compiles, lets the bot play and takes a picture: 2 to 3 s without a code change, 7 to 12 s with one. Use it instead of own scripts, pauses or polling, and put the command into CLAUDE.md as the check command and build.
+- Change all files first, then check once. A compile costs about 5 s, however small the change is.
+- Numbers such as speed and damage: "public static float", not "const", in one file. Then "u.ps1 try FILE.cs" changes them while the game runs (1 s) and he feels the difference at once. With [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] on that class they stay until the next compile, and Unity stops warning about static fields. Write the value that he likes into the code afterwards.
+- C# for "unity command script eval" goes into a file outside Assets: Windows PowerShell removes the quotes from code on the command line, and in Assets Unity would compile it.
+- Never start play mode inside an eval file: right after a compile its answer never comes, and everything waits for the time limit. u.ps1 starts the game from outside.
+- While the bot plays, every frame is exactly 1/50 s of game time, as fast as the PC can: 4 s for two rounds, and the same answer every time (5 of 5). With Time.timeScale = 20 the same game failed by chance. The bot also sets Time.captureDeltaTime = 1f / 50f and Random.InitState(1) itself, so the built game behaves the same. Feel is always judged at normal speed.
+- A bot that aims perfectly ends a fight before the enemies do anything. Let it play a second round in which it only stands there: that shows whether enemies walk, shoot and hurt, and whether all sounds were played.
+- A bot test that passed in the editor is not repeated in the built game, except before friends get it (about 10 s each time). Start: GAME.exe -bottest -logFile FILE, then search FILE for "BOT".
+- Building: first time about 30 s, later 1 to 6 s. It changes files in ProjectSettings by itself (GraphicsSettings, MultiplayerManager): look at them once, then take them back with git restore or commit them alone.
+LEARNED in a real game
+- Everything by code: one script with [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] builds level, player and enemies in the empty scene. Then no scene or prefab has to be edited, everything is text in Git, and he never needs the editor's windows. If he wants to place things by hand later, that part becomes a scene.
+- Models: the .fbx goes into a folder named Resources, Resources.Load<GameObject>("Robot") and Instantiate put it into the game. Imported materials keep their names, so code can recolor them by name: new Material(imported) { color = ... }.
+- A BoxCollider added to a part of a model takes the size of that part by itself: hits then work for every arm and leg.
+- CharacterController: figures float a little above the ground. Raise its center by skinWidth: center = (0, height / 2 + skinWidth, 0).
+- Glow: _EMISSION on and a strength around 1.5. From about 4 on, red turns into a washed-out pink.
+- Enemies that walk around crates: build the walkable area by code when the round starts (NavMeshBuilder.BuildNavMeshData, NavMesh.AddNavMeshData, NavMesh.CalculatePath). It needs only the built-in module com.unity.modules.ai, no other package.
+- A module missing in Packages/manifest.json ("type or namespace not found" for AI, audio, particles): add its line, "UnityEditor.PackageManager.Client.Resolve();" with try, wait with unity status --until-ready, then compile.
+- Bright blue in a picture means that Unity still prepares a shader: take it again. u.ps1 waits for that.
+- A picture is stretched when its shape differs from the Game window. u.ps1 measures the window first.
+- Red errors from Unity's own windows (their trace has no "Assets/") say nothing about the game.
+- The built game fills the screen and has no way out except Alt+F4 until the game has its own menu: tell him, or let Esc free the mouse and end the game early on.
 READ
 - Source to read: Assets/**/*.cs, *.asmdef, *.asmref, *.inputactions, *.shadergraph, *.shader, *.hlsl, *.compute, *.uxml, *.uss; Packages/manifest.json; ProjectSettings/ [sure] [https://raw.githubusercontent.com/gitattributes/gitattributes/master/Unity.gitattributes]
 - Scenes and assets (.unity .prefab .asset .mat .controller .anim) are YAML text: Asset Serialization Mode is Force Text by default; keep it [sure] [https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-editor-manager.md]

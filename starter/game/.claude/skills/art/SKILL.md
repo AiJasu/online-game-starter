@@ -29,7 +29,7 @@ advance, so take the first one that fits and do not search for others.
 | Signs, posters, labels | Draw it as SVG, then `texture.py sign` makes it old. Every word stays right | |
 
 - The first lines of `texture.py` and `get-art.ps1` show how. Read only those (`head -26`), the code below is long and you do not need it.
-  `texture.py` needs Python and numpy, see "Install once" in `sounds.md`.
+  `texture.py` runs with the Python inside Blender, or needs Python and numpy: see the top of `sounds.md`.
 - `get-art.ps1` takes only CC0 files from Poly Haven and writes the credits line itself. Not there: ambientcg.com, also CC0. Unpack
   under `build/`, copy only the pictures and add the line yourself.
 - Code alone looks right from about three meters. Brick, wood and earth made by code look wrong from close by. Concrete and

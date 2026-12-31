@@ -1,5 +1,5 @@
 OTHER TOOLS: Blender, Git / Git LFS / GitHub, own server (Node.js or .NET), SQLite / PostgreSQL. Checked 2026-12-26. Suggestions, not rules.
-The Node 22 and Git lines were tried. The Blender, .NET, psql and sqlite3 lines rest on documentation only.
+The Node 22 and Git lines were tried, and the Blender lines marked [tried] (Blender 5.3, 2026-12-31). The other Blender lines and .NET, psql and sqlite3 rest on documentation only.
 == READ ==
 [sure] Git, short first: git status -sb; git diff --stat (or --name-status), then git diff -- <one file> (-U1 = less context); git log --oneline -n 10. [https://git-scm.com/docs/git-diff ; https://git-scm.com/docs/git-status]
 [sure] git status -uno hides untracked files, so brand-new files vanish from the list too: do not use it to decide what to commit. [https://git-scm.com/docs/git-status]
@@ -44,7 +44,10 @@ The Node 22 and Git lines were tried. The Blender, .NET, psql and sqlite3 lines 
 [sure] Blender arguments run in order: -o before -f/-a, and a .blend opened after -o overwrites it. After -- they go to the script (sys.argv). -b = no window, --factory-startup = skip personal startup file. [https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html]
 [sure] glb: bpy.ops.export_scene.gltf(filepath=..., export_format='GLB'). use_selection=True; export_apply=True applies modifiers but then NO shape keys; animations on, cameras and lights off by default. [https://docs.blender.org/api/current/bpy.ops.export_scene.html ; https://github.com/KhronosGroup/glTF-Blender-IO]
 [sure] EEVEE's name is BLENDER_EEVEE in 5.0+, BLENDER_EEVEE_NEXT in 4.2 to 4.5: check the version first. [https://developer.blender.org/docs/release_notes/5.0/python_api/ ; https://developer.blender.org/docs/release_notes/4.2/python_api/]
-[check on his PC] blender.exe: manual shows C:\Program Files\Blender Foundation\Blender\blender.exe; the folder may carry a version number. List once, write the exact path into CLAUDE.md. [https://docs.blender.org/manual/en/latest/advanced/command_line/launch/windows.html]
+[tried] Models: tools/model/parts.py, not an own script and not Blender's MCP connection. Same looks, 30 to 43 s for a robot and one change to it instead of over 2 minutes, at less than half the cost.
+[tried] Blender brings its own Python with numpy: "<Blender folder>\5.3\python\bin\python.exe" runs tools/texture and tools/sound, so no other Python has to be installed.
+[tried] Models for Unity: the front looks toward -Y in Blender, and Blender's normal .fbx export is right. Plain colors arrive exactly, so do not correct them.
+[tried] blender.exe is not on the PATH and its folder carries the version: C:\Program Files\Blender Foundation\Blender 5.3\blender.exe. Write the exact path into CLAUDE.md. A start without a window takes 0.4 s, so run it anew every time and leave nothing open. [https://docs.blender.org/manual/en/latest/advanced/command_line/launch/windows.html]
 == LONG JOBS ==
 [sure] A server never exits. Start check in Git Bash: timeout 10 node server.js -> 124 = still running at the limit, another code = it stopped by itself; read its first lines too. [https://www.gnu.org/software/coreutils/manual/html_node/timeout-invocation.html + test]
 [sure] That is Git Bash only: in PowerShell, "timeout" is a different Windows command (a pause). [https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/timeout]
@@ -58,7 +61,7 @@ The Node 22 and Git lines were tried. The Blender, .NET, psql and sqlite3 lines 
 [check on his PC] Small preview (recipe not run; scene needs a camera): s=bpy.context.scene; s.render.engine='BLENDER_WORKBENCH'; s.render.resolution_percentage=25; s.render.filepath='C:/.../p.png'; bpy.ops.render.render(write_still=True) [https://docs.blender.org/api/current/bpy.ops.render.html ; https://github.com/blender/blender/blob/main/tests/python/workbench_render_tests.py]
 [sure] For materials lower the samples: EEVEE s.eevee.taa_render_samples=8 (default 64); Cycles s.cycles.samples=8 (default 4096). [https://docs.blender.org/api/current/bpy.types.SceneEEVEE.html ; https://github.com/blender/blender/blob/main/intern/cycles/blender/addon/properties.py]
 [sure] EEVEE does not render on a "headless" Windows system (no display). [https://docs.blender.org/manual/en/latest/render/eevee/limitations/limitations.html]
-[check on his PC] On his logged-in desktop, blender -b should still render; if it fails on graphics, use Cycles with few samples instead of retrying. [same page]
+[tried] On a logged-in desktop blender -b renders both Workbench and EEVEE. If it fails on graphics, use Cycles with few samples instead of retrying. [same page]
 == LARGE FILES ==
 [sure] GitHub: warning over 50 MiB, blocked over 100 MiB (browser upload 25 MiB); repository ideally under 1 GB, strongly under 5 GB. [https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github]
 [sure] LFS on Free and Pro: 10 GiB storage + 10 GiB download a month; every new version counts in full; downloads (Actions too) count. [https://docs.github.com/en/billing/concepts/product-billing/git-lfs]
