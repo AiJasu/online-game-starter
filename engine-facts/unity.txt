@@ -5,16 +5,17 @@ FAST LOOP (run on 6000.7.1f1 with Unity Pipeline 1.2.0, 2026-12-31; the editor s
 - Compile: "unity recompile" from <p> (about 5 s) waits and lists the errors. Change all files first, then compile once.
 - Try a number without compiling: keep speeds, damage and the like as "public static float", not "const", then "unity command script eval --file build/try.cs" sets them while the game runs (under 1 s). With [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup] on that class they also stay for the next round, until the next compile. Write the value that he likes into the code afterwards.
 - C# for eval goes into a file: Windows PowerShell removes the quotes from code on the command line. Outside Assets, or Unity compiles it.
-- Bot test in one call (about 4 s for three waves; 17 s with pauses and polling): "unity command script eval --file build/bot.cs --timeout 60". Switch the bot on, then:
+- Bot test in one call (about 4 s for three waves; 17 s with pauses and polling): "unity command script eval --file build/bot.cs --timeout 30". No answer in time (seen once, right after a compile with a new model): run it once more before you look for a bug. Switch the bot on, then:
     using UnityEngine; using UnityEditor;
     string line = null; var clock = System.Diagnostics.Stopwatch.StartNew();
     void Hear(string t, string s, LogType k) { if (t.StartsWith("BOT PASS") || t.StartsWith("BOT FAIL") || k == LogType.Exception) line ??= t; }
     Application.logMessageReceived += Hear; EditorApplication.isPlaying = true;
-    await Wait.Until(() => { if (EditorApplication.isPlaying) Time.timeScale = 20f; return line != null || clock.Elapsed.TotalSeconds > 50; });
+    await Wait.Until(() => { if (EditorApplication.isPlaying) Time.timeScale = 20f; return line != null || clock.Elapsed.TotalSeconds > 25; });
     Application.logMessageReceived -= Hear; EditorApplication.isPlaying = false; return line ?? "NO RESULT";
   If a fast game breaks physics or hits, use a lower timeScale. Feel is always judged at normal speed.
 - Picture: "unity command capture game_view --output-path <p>/Logs/shot.png --width 960 --height 540" (under 1 s). It is stretched when the Game window has another shape. To judge a model add "--source camera": right shape, but on-screen text and bars are missing or misplaced.
 - Bright blue in a picture means that Unity still prepares a shader: take it again.
+- Game to double-click: BuildPipeline.BuildPlayer in an eval file builds it in the open editor (a small game took under a minute the first time), and play.cmd starts the exe. Try it yourself as ".\play.cmd".
 READ
 - Source to read: Assets/**/*.cs, *.asmdef, *.asmref, *.inputactions, *.shadergraph, *.shader, *.hlsl, *.compute, *.uxml, *.uss; Packages/manifest.json; ProjectSettings/ [sure] [https://raw.githubusercontent.com/gitattributes/gitattributes/master/Unity.gitattributes]
 - Scenes and assets (.unity .prefab .asset .mat .controller .anim) are YAML text: Asset Serialization Mode is Force Text by default; keep it [sure] [https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-editor-manager.md]

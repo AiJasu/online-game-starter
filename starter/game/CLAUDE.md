@@ -13,6 +13,7 @@ slows him down or he wants it another way, do it his way without arguing and cha
 | The repository | `OWNER/game`, private, belongs to the group |
 | The game and all decisions | `docs/SPEC.md`. Empty until the interview is done |
 | What works and what is next | `docs/PROGRESS.md`, one page, rewritten and never appended |
+| How models, textures and sounds are made | The routine `art`, every time, also when it is only a part of the task. Ready tools in `tools/`: `model/parts.py`, `texture/`, `sound/`. Do not write Blender code from nothing and do not copy an older script |
 | Sources of assets and code from outside | `docs/CREDITS.md` |
 | Rules for network, hits, saving, login, server | `docs/TECH-RULES.md`. Read it before such work, not otherwise |
 | How this setup works | `docs/SETUP-SPEC.md`. Read only when asked about the setup, or when a section is named |
