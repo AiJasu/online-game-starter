@@ -30,7 +30,7 @@ $patterns = [ordered]@{
     'login inside an address'     = '\b[a-z][a-z0-9+]*://[^\s/:@]+:[^\s/@]+@'
     'password or key in the text' = '(?i)(password|passwd|secret|token|api_?key)["'']?\s*[:=]\s*["''][^"'']{8,}["'']'
     'email address'               = '\b[A-Za-z0-9._%+-]+@(?!users[.]noreply[.]github[.]com|\dx\.)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b'
-    'server address'              = '(?<![\d.])(?!(127|10|0)\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|255\.)(\d{1,3}\.){3}\d{1,3}(?![\d.])'
+    'server address'              = '(?<![Vv]ersion["'']?\s*[:=]\s*["'']?)(?<![\d.])(?!(127|10|0)\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|255\.)(\d{1,3}\.){3}\d{1,3}(?![\d.])'
 }
 
 $file = ''

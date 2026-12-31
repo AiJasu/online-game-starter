@@ -58,7 +58,8 @@ One small check script is enough. Do not build a tool around the engine.
 ## Testing in the game without him
 
 Claude does most of the testing. He is there for what only a player can judge. Take the cheapest step that answers the
-question and stop there:
+question and stop there. While the foundation is being built, one quick test per step is enough. A test that keeps him waiting
+is too long: do it in one call that ends by itself, and let the game run faster than normal while a bot plays.
 
 1. The code check.
 2. Start the game or the server without graphics for a few seconds. No errors in the log?

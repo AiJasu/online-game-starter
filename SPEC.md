@@ -99,6 +99,7 @@ All of these are ready in the downloaded kit and are copied during the setup.
 | `tools/get-art.ps1` | Fetches free textures and models from Poly Haven and writes down the source |
 | `tools/sound/` | Makes sounds from free recordings with ready recipes: shots, steps, doors, explosions and more. Knows about 140 good recordings and 24 recorded guns, and writes down the source |
 | `tools/texture/` | Makes concrete, metal and other plain surfaces by code, puts damage on fetched ones and makes signs look old |
+| `tools/model/` | Turns a short list of parts into a finished model for the engine, with a check and a picture, in about a second. Needs Blender |
 | `tools/keep-simple.ps1` | Gives long jobs a time limit and, once per save, names what became too slow or too big. Says only FINE when all is well |
 | `.gitignore` | Keeps secrets, saves, databases and build output out. Made before the first code |
 
@@ -251,7 +252,7 @@ He says "make this wall look like old concrete". Claude does the rest and shows 
 | Ready models, realistic | Poly Haven | CC0 |
 | People with movements, simple look | Claude fetches KayKit; Quaternius with one click from him | CC0 |
 | Sounds | Claude mixes free recordings (Freesound, Free Firearms SFX Library) with a few layers from code. Code alone sounds cheap | CC0 |
-| Own simple objects: crates, doors, walls, furniture, simple weapons | Claude writes a script for Blender, which is free, and checks a quick preview picture | His own |
+| Own simple objects: crates, doors, walls, furniture, simple weapons | Claude lists the parts, `tools/model/` builds them in Blender, which is free, and Claude checks the preview picture | His own |
 
 - **Limits:** people, animals and their movements do not work well this way. Those come from finished CC0 packs or from
   a friend. Opus is clearly better at building shapes than Sonnet (91% against 82% in Anthropic's test BenchCAD 2.1).

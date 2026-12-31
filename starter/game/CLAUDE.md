@@ -84,7 +84,7 @@ How this engine behaves: @docs/ENGINE-NOTES.md
    and right after it a friend's PC, also when the list in `docs/SPEC.md` has that last.
 7. Add nothing he did not ask for. Say so if something was left out.
 8. Keep the code in order, because he cannot see it getting tangled: small files, one place for each thing, the map of the
-   big parts in `docs/ENGINE-NOTES.md` up to date. When a stage from point 6 is finished,
+   big parts in `docs/ENGINE-NOTES.md` up to date. When the foundation stands,
    let `expert` look over the code once with fresh eyes, and fix what would slow down the next step.
    Pin exact versions. Read the installed version's own documentation instead of trusting memory.
 9. Save his usage: no long searches in this chat, read only what the task needs, put questions into one message.
@@ -119,10 +119,17 @@ sentence, what it costs, then do it. Without a choice of his, the right model co
    last time. What is written in the notes counts as known.
 2. One check command, under two minutes, only for what would really break the game. The longer tests in
    `docs/TECH-RULES.md` run once, when their milestone is reached, not at every save.
-3. Small and rough first. A model needs a quick preview picture, never a long, beautiful rendering.
-4. Whatever may take longer than a minute, such as a build or Blender, runs through `tools/keep-simple.ps1` with a time
+3. **Speed first, until the foundation stands** (the list in "Building" point 6 up to better models): rough and working, one
+   quick test, show it, next. Do not spend time on making anything extra good, on details or on long tests, unless he asks for
+   quality, polish or a finished version. Only what "Safety" and `docs/TECH-RULES.md` ask for is done right from the start.
+   When the foundation stands, say so once: from then on take the time to polish and fine-tune.
+   **Most time for a first version,** waiting included: a model, texture or sound 2 minutes, which is one go and at most two
+   corrections. A test 1 minute. A new thing in the game 5 minutes; if it needs more, build a smaller piece of it first. Time is up:
+   put in what is there, say in one sentence what is still rough, go on. Installing and an engine's first import do not count.
+4. Whatever may take longer than a minute, such as a build, runs through `tools/keep-simple.ps1` with a time
    limit that fits the job. An engine's import or full build may take long; tell him before you start it. If something else
-   is stopped, make the job smaller.
+   is stopped, make the job smaller. Wait for the thing itself, also for its failure, never for a fixed time. Put steps that
+   belong together, such as compile, test and picture, into one command.
 5. `save` runs the same script without options. After `LOOK`: if a few lines fix it and the game stays the same, fix it
    and say so in one sentence. Otherwise propose the fix in one sentence. Never build another tool or test for it.
 
