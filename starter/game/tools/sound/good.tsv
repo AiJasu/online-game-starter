@@ -13,8 +13,8 @@ steps gravel	dev/401346	10	SFX_Steps_Gravel_Run.wav	GiocoSound	Studio foley, eve
 steps metal	dev/50724	6	Footsteps Metallic Muffled Louder.wav	RutgerMuller	Muffled, ringing steps overlap; cut with care, 7 takes
 steps grass or leaves	dev/421791	8	Walking through leaves	markbolden	Separate crunchy leaf steps, some background, 8 takes
 steps grass or leaves	eval/264470	24	Footsteps Undergrowth 01	aglinder	Leaves and twigs, many short takes, quiet background
+steps snow	dev/382275	10	Footsteps in snow.wav	XiiiSamples	Clear separate steps, 12 takes
 steps snow	eval/231852	6	Walk Snow	alegemaate	Separate steps, loud and crisp, 11 takes
-steps snow	dev/382275	10	Footsteps in snow.wav	XiiiSamples	Separate steps, dull, second choice, 12 takes
 steps water puddle	dev/249911	10	footsteps in a water puddle	hintringer	Real puddle splash then wet steps, 8 takes
 steps water puddle	dev/173596	9	Running	WarcakeStudios	Wet stones, not deep puddle; many takes
 steps carpet or soft sneakers	dev/271925	25	carpet_11a_sneakers_walk.wav	sturmankin	Matches boots uploader; noticeable hiss, 43 takes

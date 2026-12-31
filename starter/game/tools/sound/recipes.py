@@ -105,22 +105,10 @@ def steps(words):
     lines = [r for r in good().values() if r[0].startswith('steps') and all(w in ' '.join(r).lower() for w in words.lower().split())]
     if not lines: raise SystemExit(f'no footsteps for "{words}". Look with: sound.py find steps')
     x = denoise(rec(lines[0][1]), 14)
-    if 'snow' in lines[0][0]: return snow(x)
     for loud in (-24, -18, -12, -8):                                 # steps that ring into each other need a higher limit
         found = takes(x, 8, 0.34 if 'boots' in lines[0][0] else 0.5, loud, 0.2)
         if len(found) > 5: break
     return {str(i): y for i, y in enumerate(found, 1)}
-
-
-def snow(x):
-    """Whole crunches, a little deeper than recorded, with the weight of the foot under them."""
-    out = {}
-    for i, y in enumerate(takes(x, 8, 0.42, -16, 0.2), 1):
-        y = filt(filt(pitch(y, -3), 'high', 110), 'highshelf', 5000, gain=-6)
-        length = len(y) / SR
-        y = shape(squash(y, -22, 2.5, 0.004, 0.1), [(0, 0.5), (0.02, 1), (length * 0.6, 0.9), (length, 0)])
-        out[str(i)] = mix((y, 0, 0), (env(filt(noise(0.2), 'low', 140), 0.012, 0.16), 0.02, -9))
-    return out
 
 
 def cuts(source): return {str(i): y for i, y in enumerate(takes(denoise(rec(source), 10), 8, 2.5), 1)}
