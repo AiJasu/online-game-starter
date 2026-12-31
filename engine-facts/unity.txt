@@ -15,7 +15,7 @@ FAST LOOP (run on 6000.7.1f1 with Unity Pipeline 1.2.0, 2026-12-31; the editor s
   If a fast game breaks physics or hits, use a lower timeScale. Feel is always judged at normal speed.
 - Picture: "unity command capture game_view --output-path <p>/Logs/shot.png --width 960 --height 540" (under 1 s). It is stretched when the Game window has another shape. To judge a model add "--source camera": right shape, but on-screen text and bars are missing or misplaced.
 - Bright blue in a picture means that Unity still prepares a shader: take it again.
-- Game to double-click: BuildPipeline.BuildPlayer in an eval file builds it in the open editor (a small game took under a minute the first time), and play.cmd starts the exe. Try it yourself as ".\play.cmd".
+- Game to double-click: BuildPipeline.BuildPlayer in an eval file builds it in the open editor (a small game took under a minute the first time), and play.cmd starts the exe. Try it yourself as ".\play.cmd". A bot test that passed in the editor is not repeated in the built game, except before friends get it (11 s each time).
 READ
 - Source to read: Assets/**/*.cs, *.asmdef, *.asmref, *.inputactions, *.shadergraph, *.shader, *.hlsl, *.compute, *.uxml, *.uss; Packages/manifest.json; ProjectSettings/ [sure] [https://raw.githubusercontent.com/gitattributes/gitattributes/master/Unity.gitattributes]
 - Scenes and assets (.unity .prefab .asset .mat .controller .anim) are YAML text: Asset Serialization Mode is Force Text by default; keep it [sure] [https://docs.unity.com/en-us/engine/6000.7/manual/unity-editor/editor-settings-reference/comp-manager-group/class-editor-manager.md]

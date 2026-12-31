@@ -130,7 +130,8 @@ sentence, what it costs, then do it. Without a choice of his, the right model co
 4. Whatever may take longer than a minute, such as a build, runs through `tools/keep-simple.ps1` with a time
    limit that fits the job. An engine's import or full build may take long; tell him before you start it. If something else
    is stopped, make the job smaller. Wait for the thing itself, also for its failure, never for a fixed time. Put steps that
-   belong together, such as compile, test and picture, into one command.
+   belong together, such as compile, test and picture, into one command. When a step waited over a minute for nothing, find
+   out why once and write the faster way into `docs/ENGINE-NOTES.md`.
 5. `save` runs the same script without options. After `LOOK`: if a few lines fix it and the game stays the same, fix it
    and say so in one sentence. Otherwise propose the fix in one sentence. Never build another tool or test for it.
 
